@@ -3,6 +3,14 @@
 Read this file fully before touching any code. It explains what the project is, how it is built,
 the rules I must follow, and the current state. The owner should not have to re-explain any of it.
 
+## 0. Folder layout (15 Dec 2026)
+
+- `client/`: the website (React + Vite). Every `src/...` path in this file means `client/src/...`.
+- `server/`: the API server (was `backend/`). Every `server/...` path is this folder.
+- `scripts/`: `setup.mjs`, `start-all.mjs`. Root `package.json` forwards `dev`, `build`, `preview`, `mock-api`, `server`,
+  `seed:demo`, `test:server` to the right folder, so commands below still run from the top folder.
+- Spec PDFs, visuals and marketing posters live in `SpotOnTop-extras/` next to the project (not used by the code).
+
 ## 1. What this project is
 
 **Spot On Top** is a single-page marketing + demo site for a billboard-style advertising marketplace
@@ -117,10 +125,11 @@ Old token names (`iris`, `mint`, `coral`, `navy`) were intentionally kept; only 
 bright green fills, champagne gold, italics for accents, or another font family.
 
 Rules: Plus Jakarta Sans only (800 headlines, tabular numbers for live/money figures, accent words yellow and upright);
-square or 2px corners (Tailwind radius scale is overridden so every `rounded-*` is 2px; only `rounded-full` stays round:
-dots, avatars, thin tracks); 1px borders; no heavy shadows; one thin-line icon set (lucide, strokeWidth 1.5) with a
+rounded corners as drawn in the final build spec v2 wireframes (owner decision, Dec 2026; replaces the old 2px rule).
+Tailwind radius scale: `sm` 4 · `DEFAULT` 6 · `md` 8 (small tags) · `lg` 12 (cards, panels, inputs, buttons, dashed slots)
+· `xl` 16 (pop-up windows) · `full` (pills: header Book a spot, chips, dots, avatars, thin tracks); 1px borders; no heavy shadows; one thin-line icon set (lucide, strokeWidth 1.5) with a
 yellow accent dot; buttons are caps with `tracking-[0.14em]`; selected tab/pill = yellow gradient + dark text, others
-outlined; status tags are square outlined caps (green open/done, blue booked, yellow selected/pending, red live).
+outlined; status tags are outlined caps with 8px corners (green open/done, blue booked, yellow selected/pending, red live).
 
 Light theme exists (header toggle). Yellow **text** in light mode must be `#946300` (4.9:1); `#E09A00` only for dots/lines/icons.
 
@@ -185,3 +194,37 @@ Open items (not done, pick up if asked):
 > Read CLAUDE.md first. Task: <what you want>. Scope: <UI only / UI + data / etc.>. Deliver: <code changes / zip / report>.
 
 If the task is ambiguous, ask one short question; otherwise state assumptions in one line and proceed.
+## Update November 2026 (forms, backend, legal)
+- Quote, waitlist and banner forms are real: endpoints flagged `backend: true` in `api.config.js` use the backend as soon as `VITE_API_BASE_URL` is set; a production build without it shows an error instead of faking success (`required: true`).
+- The quote panel, the confirmation window, the email and the PDF all use `quoteLines()` in `utils/quote.js`. Change a line there, nowhere else.
+- Brand name and company name are locked in the Banner Panel and are never sent to a server.
+- Hero and Live traffic read the same traffic snapshot; click rate is calculated (contact clicks ÷ visits). Demo story is India 70% / USA 30% (`demo-data/stats.js`).
+- Header and footer share one menu list (`config/navigation.js`). Labels/tags are at least 11px (12px on phones).
+- `/admin` (src/pages/admin) is the website-side admin: it only calls `/api/admin/*` with the admin password (sessionStorage). It is lazy-loaded and has no site header/footer. The server's own pages in `server/public/` show the same screens.
+- Vote section styles live in `styles/vote.css`, footer in `styles/footer.css` (both from the Fix Pack designs).
+- Backend (`server/`) is layered: `src/server.js` → `src/app.js` → `routes/` → `controllers/` → `models/` (all SQL) with `services/`, `templates/` (emails), `middleware/`, `config/`, `utils/`. Tests in `server/tests`, seed scripts in `server/scripts`. Map in `server/README.md`. `npm test` in backend must print ALL TESTS PASSED.
+
+
+## Update December 2026: final build spec v2 (Home upgrade, brand IDs, payments, live numbers)
+
+Source: `SpotOnTop-extras/docs/final-build/` (next to the project folder) (spec PDF, visuals, content fill list, schema, catalog, icons). Full change list:
+`SpotOnTop-extras/docs/FINAL_BUILD_CHANGES.md`. This section overrides section 4 where they differ.
+
+- **Main menu** (`config/navigation.js`): Home · Connect · Commercial Terms · About Us · Blog · Contact Us, plus
+  "Book a spot". Legal pages stay in the footer bar. The INR/USD switch shows only on /commercial-terms.
+- **Home** (`pages/HomePage.jsx`, blocks in `components/sections/home/`): hero with intro video + live tiles →
+  live banner board → how the traffic works → trust → weekly vote top 3 + short FAQ → final call to action.
+  ONE data object (`hooks/useHomeData.js`) feeds hero, board totals and graphs. No price or payment word on Home.
+- **Moved off Home, unchanged**: Pricing + QuoteBuilder → /commercial-terms; full vote (CommunityPick) and the
+  waitlist → /connect; BrandDirectory → /brands ("See all"). Old links (/pricing, /#quote-builder, /join…) redirect
+  (`utils/scroll.js` MOVED_SECTIONS). Hero, HowItWorks, Featured, BannerBoard, BrandPanel, LiveTraffic, Faq and
+  JoinWaitlist files are kept but no longer on Home.
+- **Book a spot** popup (`modals/BookSpotModal.jsx`, opened via `useUI().openBooking()`), fixed mobile bar
+  (`layout/MobileBar.jsx`). POST /api/enquiry → draft brand + SOT-Q. 52 catalogs in `config/catalog.json`.
+- **Page text**: slots F001–F096 (`content/site_content.json`). Put approved words in `content/pageContent.js`
+  FINAL; drafts from the spec are in DRAFTS; empty slots show a yellow dashed box (`ui/Fill.jsx`).
+- **Numbers**: demo mode = existing demo engine (+ `homeDemoPayload`); live mode = backend daily_stats. Switch in
+  /admin → Numbers. Tracking (`utils/analytics.js`) runs only after cookie consent; `/internal-on` excludes a browser.
+- **Backend**: new tables settings, catalog, brand_accounts (SOT-BR, name lock), payments (SOT-P), events,
+  daily_stats, daily_breakdown, audit_log, members. Go-live rule enforced: approved AND (paid OR free Founding Partner).
+  The vote table `brands` is unchanged (advertiser brands are `brand_accounts`). `npm test` runs both test files.

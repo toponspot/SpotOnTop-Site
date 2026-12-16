@@ -1,0 +1,38 @@
+/* Admin screens (/admin). Same look as the server's own admin pages (server/public/*.html). Scoped to .sot-admin. */
+.sot-admin{--bg:#262624;--card:#30302E;--line:#3d3d3a;--tx:#F5F4EE;--mu:#A8A69C;--y:#FFC72C;--ok:#7FD3A8;--bl:#8FA3D6;--rd:#E5534B;
+  min-height:100vh;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-sizing:border-box}
+.sot-admin *{box-sizing:border-box}
+.sot-admin header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.sot-admin header b{font-size:18px;letter-spacing:-.01em}.sot-admin header b i{color:var(--y);font-style:normal}.sot-admin .sp{flex:1}
+.sot-admin a.btn,.sot-admin button{font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.sot-admin a.btn.on{border-color:var(--y);color:var(--y)}
+.sot-admin button.pri{background:linear-gradient(#FFD24D,#F2B100);color:#262624;border-color:#F2B100}
+.sot-admin main{padding:20px 24px;max-width:1280px;margin:0 auto}
+.sot-admin .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.sot-admin .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}.sot-admin .tile.on{border-color:var(--y)}
+.sot-admin .tile small{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.sot-admin .tile strong{font-size:26px}
+.sot-admin .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.sot-admin .tabs button.on{background:var(--y);color:#262624;border-color:var(--y)}
+.sot-admin input,.sot-admin select,.sot-admin textarea{background:#262624;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit}.sot-admin input.q{min-width:240px}
+.sot-admin table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sot-admin th,.sot-admin td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.sot-admin th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.sot-admin tr.r{cursor:pointer}.sot-admin tr.r:hover{background:#363633}
+.sot-admin .pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700}
+.sot-admin .s-New,.sot-admin .s-Submitted{color:var(--y);border-color:var(--y)}.sot-admin .s-Contacted,.sot-admin .s-In-review{color:var(--bl);border-color:var(--bl)}
+.sot-admin .s-Quote-sent,.sot-admin .s-Changes-requested{color:#E8B84A;border-color:#E8B84A}.sot-admin .s-Approved,.sot-admin .s-Paid{color:var(--ok);border-color:var(--ok)}
+.sot-admin .s-Won{background:var(--ok);color:#162;border-color:var(--ok)}.sot-admin .s-Live{background:var(--ok);color:#262624;border-color:var(--ok)}
+.sot-admin .s-Lost{color:var(--mu)}.sot-admin .s-Rejected,.sot-admin .s-Ended{color:var(--rd);border-color:var(--rd)}
+.sot-admin .demo{color:var(--mu);font-size:11px}
+.sot-admin .dr{position:fixed;top:0;right:0;width:min(440px,100%);height:100%;background:var(--card);border-left:1px solid var(--line);padding:20px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:10}.sot-admin .dr.open{transform:none}
+.sot-admin .dr dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:14px 0}.sot-admin .dr dt{color:var(--mu)}.sot-admin .dr dd{margin:0;word-break:break-word}
+.sot-admin .dr textarea{width:100%;min-height:90px}.sot-admin .dr input,.sot-admin .dr select{width:100%}
+.sot-admin .dr label{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 4px}
+.sot-admin .dr h2{margin:0;font-size:22px}
+.sot-admin .empty{padding:40px;text-align:center;color:var(--mu)}
+.sot-admin .thumb{width:100%;max-height:170px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin:6px 0}
+.sot-admin .pend{background:#3a3320;border:1px solid var(--y);border-radius:8px;padding:10px;margin:10px 0}.sot-admin .dr .row2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sot-admin .err{color:var(--rd);margin:0 0 12px}
+.sot-admin .login{max-width:360px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.sot-admin .login label{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 4px}.sot-admin .login input{width:100%}
+@media(max-width:760px){.sot-admin .hide-sm{display:none}}

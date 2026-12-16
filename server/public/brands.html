@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spot On Top · Brands</title><style>
+:root{--bg:#262624;--card:#30302E;--line:#3d3d3a;--tx:#F5F4EE;--mu:#A8A69C;--y:#FFC72C;--ok:#7FD3A8;--bl:#8FA3D6;--rd:#E5534B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header b{font-size:18px;letter-spacing:-.01em}header b i{color:var(--y);font-style:normal}.sp{flex:1}
+a.btn,button{font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none}
+button.pri{background:linear-gradient(#FFD24D,#F2B100);color:#262624;border-color:#F2B100}
+main{padding:20px 24px;max-width:1280px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}.tile.on{border-color:var(--y)}
+.tile small{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.tile strong{font-size:26px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tabs button.on{background:var(--y);color:#262624;border-color:var(--y)}
+input,select,textarea{background:#262624;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit}input.q{min-width:240px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+tr.r{cursor:pointer}tr.r:hover{background:#363633}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700}
+.s-New{color:var(--y);border-color:var(--y)}.s-Contacted{color:var(--bl);border-color:var(--bl)}.s-Quote\ sent{color:#E8B84A;border-color:#E8B84A}.s-Approved{color:var(--ok);border-color:var(--ok)}.s-Won{background:var(--ok);color:#162;border-color:var(--ok)}.s-Lost{color:var(--mu)}
+.demo{color:var(--mu);font-size:11px}
+#dr{position:fixed;top:0;right:0;width:min(440px,100%);height:100%;background:var(--card);border-left:1px solid var(--line);padding:20px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:10}#dr.open{transform:none}
+#dr dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:14px 0}#dr dt{color:var(--mu)}#dr dd{margin:0;word-break:break-word}
+#dr textarea{width:100%;min-height:90px}#dr label{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 4px}
+.empty{padding:40px;text-align:center;color:var(--mu)}
+@media(max-width:760px){th:nth-child(n+5),td:nth-child(n+5){display:none}}
+.thumb{width:100%;max-height:170px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin:6px 0}.pend{background:#3a3320;border:1px solid var(--y);border-radius:8px;padding:10px;margin:10px 0}#dr .row2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.s-Submitted{color:var(--y);border-color:var(--y)}.s-In\ review{color:var(--bl);border-color:var(--bl)}.s-Changes\ requested{color:#E8B84A;border-color:#E8B84A}.s-Paid{color:var(--ok);border-color:var(--ok)}.s-Live{background:var(--ok);color:#262624;border-color:var(--ok)}.s-Rejected,.s-Ended{color:var(--rd);border-color:var(--rd)}</style>
+<body>
+<header><b>Spot<i>On</i>Top <span style="color:var(--mu);font-weight:500">· brands</span></b><span class="sp"></span><a class="btn" href="/admin/">Leads</a><a class="btn" href="/admin/banners.html">Banners</a><button class="pri" id="add">Add brand</button></header>
+<main><div class="tiles" id="tiles"></div>
+<div class="bar"><span class="demo">The weekly community vote. Hidden brands do not appear on the site. Votes shown are for the current voting week.</span></div>
+<table><thead><tr><th>#</th><th>Brand</th><th>Category · City</th><th>Votes</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="em" style="display:none">No brands yet. Press Add brand, or run <code>npm run seed:vote-brands</code>.</div></main>
+<aside id="dr"></aside>
+<script>
+const $=s=>document.querySelector(s);let D,cur;const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){const r=await fetch('/api/admin/brands');D=await r.json();const a=D.brands.filter(x=>x.status==='active'),h=D.brands.length-a.length,v=D.brands.reduce((n,x)=>n+x.votes,0);
+ $('#tiles').innerHTML=[['Active brands',a.length],['Hidden',h],['Votes this week',v],['Voting week',D.cycle]].map(x=>`<div class="tile"><small>${x[0]}</small><strong style="font-size:${x[0]==='Voting week'?16:26}px">${x[1]}</strong></div>`).join('');
+ let n=0;$('#rows').innerHTML=D.brands.map(b=>`<tr class="r" data-id="${E(b.id)}"><td>${b.status==='active'?++n:'-'}</td><td><b>${E(b.name)}</b>${b.is_demo?' <span class="demo">demo</span>':''}<br><span class="demo">${E(b.hook)}</span></td><td>${E(b.category)}${b.category&&b.city?' · ':''}${E(b.city)}</td><td>${b.votes}</td><td><span class="pill ${b.status==='active'?'s-Approved':'s-Lost'}">${b.status==='active'?'Active':'Hidden'}</span></td><td><button data-t="${E(b.id)}">${b.status==='active'?'Hide':'Show'}</button></td></tr>`).join('');
+ $('#em').style.display=D.brands.length?'none':'block'}
+async function post(body){const r=await fetch('/api/admin/brands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)alert('Could not save. Brand name is required.');await load()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){const b=D.brands.find(x=>x.id===t.dataset.t);post({...b,status:b.status==='active'?'hidden':'active',is_demo:!!b.is_demo});return}
+ const r=e.target.closest('tr.r');if(r)open(D.brands.find(x=>x.id===r.dataset.id))});
+$('#add').onclick=()=>open(null);
+function open(b){cur=b;$('#dr').innerHTML=`<button id="cl" style="float:right">Close</button><h2 style="margin:0">${b?E(b.name):'Add brand'}</h2><div class="demo">${b?E(b.id):'Appears in the vote as soon as it is saved.'}</div>
+ <label>Brand name</label><input id="n" value="${b?E(b.name):''}" ${b?'readonly':''} style="width:100%"><label>Hook line (short)</label><input id="h" value="${b?E(b.hook):''}" maxlength="120" style="width:100%"><label>Category</label><input id="c" value="${b?E(b.category):''}" style="width:100%"><label>City</label><input id="y" value="${b?E(b.city):''}" style="width:100%">
+ <label>Status</label><select id="s"><option value="active" ${!b||b.status==='active'?'selected':''}>Active (shown in the vote)</option><option value="hidden" ${b&&b.status==='hidden'?'selected':''}>Hidden</option></select>
+ <label>Sample data</label><select id="d"><option value="1" ${!b||b.is_demo?'selected':''}>Yes, this is a demo brand</option><option value="0" ${b&&!b.is_demo?'selected':''}>No, real brand</option></select>
+ <p><button class="pri" id="sv">Save</button></p>`;$('#dr').classList.add('open');$('#cl').onclick=()=>$('#dr').classList.remove('open');
+ $('#sv').onclick=async()=>{await post({id:b&&b.id,name:$('#n').value,hook:$('#h').value,category:$('#c').value,city:$('#y').value,status:$('#s').value,is_demo:$('#d').value==='1'});$('#dr').classList.remove('open')}}
+load();
+</script></body></html>

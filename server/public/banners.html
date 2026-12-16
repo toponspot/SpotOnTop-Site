@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spot On Top · Banners</title><style>
+:root{--bg:#262624;--card:#30302E;--line:#3d3d3a;--tx:#F5F4EE;--mu:#A8A69C;--y:#FFC72C;--ok:#7FD3A8;--bl:#8FA3D6;--rd:#E5534B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header b{font-size:18px;letter-spacing:-.01em}header b i{color:var(--y);font-style:normal}.sp{flex:1}
+a.btn,button{font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none}
+button.pri{background:linear-gradient(#FFD24D,#F2B100);color:#262624;border-color:#F2B100}
+main{padding:20px 24px;max-width:1280px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}.tile.on{border-color:var(--y)}
+.tile small{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.tile strong{font-size:26px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tabs button.on{background:var(--y);color:#262624;border-color:var(--y)}
+input,select,textarea{background:#262624;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit}input.q{min-width:240px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+tr.r{cursor:pointer}tr.r:hover{background:#363633}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700}
+.s-New{color:var(--y);border-color:var(--y)}.s-Contacted{color:var(--bl);border-color:var(--bl)}.s-Quote\ sent{color:#E8B84A;border-color:#E8B84A}.s-Approved{color:var(--ok);border-color:var(--ok)}.s-Won{background:var(--ok);color:#162;border-color:var(--ok)}.s-Lost{color:var(--mu)}
+.demo{color:var(--mu);font-size:11px}
+#dr{position:fixed;top:0;right:0;width:min(440px,100%);height:100%;background:var(--card);border-left:1px solid var(--line);padding:20px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:10}#dr.open{transform:none}
+#dr dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:14px 0}#dr dt{color:var(--mu)}#dr dd{margin:0;word-break:break-word}
+#dr textarea{width:100%;min-height:90px}#dr label{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 4px}
+.empty{padding:40px;text-align:center;color:var(--mu)}
+@media(max-width:760px){th:nth-child(n+5),td:nth-child(n+5){display:none}}
+.thumb{width:100%;max-height:170px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin:6px 0}.pend{background:#3a3320;border:1px solid var(--y);border-radius:8px;padding:10px;margin:10px 0}#dr .row2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.s-Submitted{color:var(--y);border-color:var(--y)}.s-In\ review{color:var(--bl);border-color:var(--bl)}.s-Changes\ requested{color:#E8B84A;border-color:#E8B84A}.s-Paid{color:var(--ok);border-color:var(--ok)}.s-Live{background:var(--ok);color:#262624;border-color:var(--ok)}.s-Rejected,.s-Ended{color:var(--rd);border-color:var(--rd)}</style></head><body>
+<header><b>Spot<i>On</i>Top <span style="color:var(--mu);font-weight:500">· banners</span></b><span class="sp"></span><a class="btn" href="/admin/">Leads</a><a class="btn" href="/admin/brands.html">Brands</a></header>
+<main><div class="tiles" id="tiles"></div>
+<div class="bar"><select id="st"><option value="">All stages</option></select><span class="demo">Flow: Submitted → In review → Approved (payment mail) → Paid → Live. Payment is marked by hand.</span></div>
+<table><thead><tr><th>Ref</th><th>Brand</th><th>Placement</th><th>Amount</th><th>Payment</th><th>Stage</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="em" style="display:none">No banners yet.</div></main>
+<aside id="dr"></aside>
+<script>
+const $=s=>document.querySelector(s);let D,cur;const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){const r=await fetch('/api/admin/banners'+($('#st').value?'?status='+encodeURIComponent($('#st').value):''));D=await r.json();
+ if($('#st').options.length==1)D.statuses.forEach(x=>$('#st').add(new Option(x,x)));
+ $('#tiles').innerHTML=D.statuses.map(x=>{const c=(D.counts.find(y=>y.status===x)||{c:0}).c;return `<div class="tile" data-s="${x}"><small>${x}</small><strong>${c}</strong></div>`}).join('');
+ $('#rows').innerHTML=D.rows.map(b=>`<tr class="r" data-id="${b.id}"><td>${b.ref}</td><td><b>${E(b.brand_name)}</b><br><span class="demo">${E(b.company)}</span>${b.pending?' <span class="pill s-Submitted">edit waiting</span>':''}</td><td>${E((D.placements[b.placement]||[b.placement])[0])}<br><span class="demo">${b.months} mo</span></td><td>₹${Number(b.amount).toLocaleString('en-IN')}</td><td>${b.payment_status}</td><td><span class="pill s-${b.status}">${b.status}</span></td><td>${b.created_at.slice(0,10)}</td></tr>`).join('');
+ $('#em').style.display=D.rows.length?'none':'block'}
+$('#st').onchange=load;
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){$('#st').value=t.dataset.s;load();return}
+ const r=e.target.closest('tr.r');if(r)open(+r.dataset.id)});
+async function save(body){await fetch('/api/admin/banners/'+cur.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});await load();open(cur.id)}
+function open(id){cur=D.rows.find(x=>x.id===id);const b=cur,p=b.pending;
+ $('#dr').innerHTML=`<button onclick="dr.classList.remove('open')" style="float:right">Close</button><h2 style="margin:0">${E(b.brand_name)}</h2><div class="demo">${b.ref} · ${E(b.company)}${b.is_demo?' · demo':''}</div>
+ ${b.image?`<img class="thumb" src="${b.image}">`:''}${b.logo?`<img class="thumb" style="max-height:70px;width:auto" src="${b.logo}">`:''}
+ <dl><dt>Pitch</dt><dd>${E(b.pitch)}</dd><dt>Contact</dt><dd>${E(b.contact_name)}<br>${E(b.email)} · ${E(b.phone)}</dd><dt>Website</dt><dd>${E(b.website)||'-'}</dd><dt>Placement</dt><dd>${E((D.placements[b.placement]||[b.placement])[0])} · ${b.months} months</dd><dt>Dates</dt><dd>${b.start_date||'not set'} to ${b.end_date||'-'}</dd><dt>Payment</dt><dd>${b.payment_status}${b.payment_ref?' · '+E(b.payment_ref):''}</dd><dt>Source</dt><dd>${E(b.utm_source)||'direct'}</dd></dl>
+ ${p?`<div class="pend"><b>Edit waiting for review</b><br>${p.pitch?'New pitch: '+E(p.pitch)+'<br>':''}${p.email?'New email: '+E(p.email)+'<br>':''}${p.image_file?'New image uploaded<br>':''}<div class="row2"><button class="pri" id="ap">Approve edit</button><button id="dp">Discard</button></div></div>`:''}
+ <label>Amount (₹, before GST)</label><input id="am" type="number" value="${b.amount}"><label>Start date</label><input id="sd" type="date" value="${b.start_date||''}"><label>Payment reference (UTR / UPI id)</label><input id="pr" value="${E(b.payment_ref)}"><label>Note to brand (used in emails)</label><textarea id="nt">${E(b.review_notes)}</textarea>
+ <div class="row2"><button id="sv">Save fields</button></div><label>Move to stage</label><div class="row2">${['In review','Changes requested','Approved','Paid','Live','Rejected','Ended'].map(x=>`<button data-go="${x}" ${b.status===x?'class="pri"':''}>${x}</button>`).join('')}</div><div class="demo">Approved sends the payment-details email. Paid sends a receipt. Live sends the go-live email. Changes requested and Rejected send your note.</div>`;
+ $('#dr').classList.add('open');
+ const f=()=>({amount:$('#am').value,start_date:$('#sd').value,payment_ref:$('#pr').value,review_notes:$('#nt').value});
+ $('#sv').onclick=()=>save(f());$('#ap')&&($('#ap').onclick=()=>save({apply_pending:true}));$('#dp')&&($('#dp').onclick=()=>save({discard_pending:true}));
+ $('#dr').querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>save(Object.assign(f(),{status:x.dataset.go})))}
+const dr=$('#dr');load();
+</script></body></html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 70 1120 360" role="img" aria-labelledby="t">
+  <title id="t">Different business audiences flowing towards one website with banner spots</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2B29"/><stop offset="1" stop-color="#1F1F1E"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD24D"/><stop offset="1" stop-color="#F2B100"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC72C" stop-opacity="0.22"/><stop offset="1" stop-color="#FFC72C" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#3D3D3A"/></pattern>
+    <g id="person"><circle cx="0" cy="-14" r="9"/><path d="M-16 14a16 16 0 0 1 32 0z"/></g>
+  </defs>
+  <rect width="1600" height="500" fill="url(#bg)"/>
+  <rect width="1600" height="500" fill="url(#dots)"/>
+  <ellipse cx="800" cy="250" rx="420" ry="230" fill="url(#glow)"/>
+
+  <!-- flows from the audiences to the site -->
+  <g fill="none" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round">
+    <path d="M430 170 C 520 170, 540 210, 610 215" stroke="#8FA3D6"/>
+    <path d="M430 330 C 520 330, 540 290, 610 285" stroke="#7FD3A8"/>
+    <path d="M1170 170 C 1080 170, 1060 210, 990 215" stroke="#FFC72C"/>
+    <path d="M1170 330 C 1080 330, 1060 290, 990 285" stroke="#E5534B"/>
+  </g>
+
+  <!-- audience groups (left: blue + green, right: yellow + coral) -->
+  <g fill="#8FA3D6"><use href="#person" x="330" y="175"/><use href="#person" x="372" y="160" opacity="0.75"/><use href="#person" x="412" y="178" opacity="0.55"/></g>
+  <g fill="#7FD3A8"><use href="#person" x="330" y="335"/><use href="#person" x="372" y="320" opacity="0.75"/><use href="#person" x="412" y="338" opacity="0.55"/></g>
+  <g fill="#FFC72C"><use href="#person" x="1270" y="175"/><use href="#person" x="1228" y="160" opacity="0.75"/><use href="#person" x="1188" y="178" opacity="0.55"/></g>
+  <g fill="#E5534B"><use href="#person" x="1270" y="335"/><use href="#person" x="1228" y="320" opacity="0.75"/><use href="#person" x="1188" y="338" opacity="0.55"/></g>
+
+  <!-- the website with banner spots -->
+  <rect x="610" y="130" width="380" height="240" rx="16" fill="#30302E" stroke="#3D3D3A" stroke-width="2"/>
+  <path d="M610 146a16 16 0 0 1 16-16h348a16 16 0 0 1 16 16v20H610z" fill="#3A3A37"/>
+  <circle cx="634" cy="148" r="5" fill="#E5534B"/><circle cx="652" cy="148" r="5" fill="#FFC72C"/><circle cx="670" cy="148" r="5" fill="#7FD3A8"/>
+  <rect x="632" y="186" width="336" height="62" rx="10" fill="url(#gold)"/>
+  <rect x="650" y="204" width="120" height="10" rx="5" fill="#262624" opacity="0.85"/>
+  <rect x="650" y="222" width="80" height="8" rx="4" fill="#262624" opacity="0.5"/>
+  <rect x="890" y="202" width="60" height="30" rx="15" fill="#262624"/>
+  <rect x="632" y="262" width="160" height="88" rx="10" fill="#262624" stroke="#3D3D3A" stroke-width="2"/>
+  <rect x="808" y="262" width="160" height="88" rx="10" fill="#262624" stroke="#3D3D3A" stroke-width="2"/>
+  <rect x="648" y="280" width="90" height="8" rx="4" fill="#A8A69C"/><rect x="648" y="296" width="60" height="6" rx="3" fill="#5A5953"/>
+  <rect x="824" y="280" width="90" height="8" rx="4" fill="#A8A69C"/><rect x="824" y="296" width="60" height="6" rx="3" fill="#5A5953"/>
+  <circle cx="770" cy="330" r="6" fill="none" stroke="#7FD3A8" stroke-width="2"/>
+  <circle cx="946" cy="330" r="6" fill="none" stroke="#8FA3D6" stroke-width="2"/>
+</svg>

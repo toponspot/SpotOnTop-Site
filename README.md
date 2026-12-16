@@ -1,3 +1,9 @@
+> **To run the project: see [START_HERE.md](START_HERE.md)** (`npm run setup`, then `npm run start:all`).
+> Folder layout: the website is in `client/`, the API server in `server/`. Run every command below from this top folder
+> (it forwards to `client/` or `server/`); paths like `src/...` below mean `client/src/...`.
+> Reference docs and marketing posters were moved to `SpotOnTop-extras/` next to this folder.
+> Latest changes: [SpotOnTop-extras/docs/UPDATE_14_DEC_2026.md](../SpotOnTop-extras/docs/UPDATE_14_DEC_2026.md).
+
 # Spot On Top
 
 A billboard-style advertising marketplace connecting brands with audiences across India and the USA, built in React. The UI follows **Spot On Top · Final design handover v2.1** (dark + yellow, Plus Jakarta Sans); see [Design system](#design-system-final-design-handover-v21).
@@ -281,3 +287,71 @@ Scroll reveal, header shrink (72 → 56px) with a 2px yellow progress line, KPI 
 
 - In the Banner Board, the inspector card stretches to the board's height.
 - The layout is responsive from 360px phones to large desktops, with no horizontal page overflow (the quote-builder tab strip scrolls inside its own container on phones).
+---
+
+## Backend, forms, admin panel (added November 2026)
+
+The site now has a real backend in [`/server`](server/) (Node.js + SQLite). It receives the **Request quote**,
+**Join waitlist** and **Place your banner** forms, saves them, emails the team and the visitor (the quote email
+includes a PDF), and has an admin panel at `/admin` that acts as the small CRM. It also runs the weekly vote
+and the "spaces left" counter. Full developer instructions: [`SpotOnTop-extras/docs/Spot_On_Top_MASTER_Developer_Pack.pdf`](../SpotOnTop-extras/docs/).
+
+Backend code layout (routes, controllers, models, services, middleware, config): see [`server/README.md`](server/README.md).
+
+### Run everything on your computer (with sample data in the admin)
+```bash
+npm install && npm --prefix server install
+cp server/.env.example server/.env      # then set ADMIN_PASS=anything-you-like
+npm run seed:demo                         # sample data: SOT-Q-0001..0004, 3 waitlist sign-ups, SOT-B-0001..0003, 12 vote brands
+npm run server                            # terminal 1: server on http://localhost:3000
+npm run dev                               # terminal 2: website on http://localhost:5173
+```
+Admin: <http://localhost:5173/admin> (or the server's own copy at <http://localhost:3000/admin>). Username `admin`,
+password = `ADMIN_PASS`. In development the website forwards `/api` and `/uploads` to the server on port 3000
+(see `vite.config.js`), so `VITE_API_BASE_URL` is not needed locally. Sample records are marked `demo`; never run
+`seed:demo` on the live database. To start from an empty admin, stop the server and delete `server/data/`.
+
+### Go-live checklist
+1. **Backend**: host `server/` on a small server with HTTPS (e.g. `api.spotontop.com`).
+   `cd server && cp .env.example .env`, then fill `ADMIN_PASS`, `SMTP_*` (the sales@ mailbox), `ALLOWED_ORIGINS`,
+   `PAYMENT_INSTRUCTIONS`, `SITE_URL`, `SLOTS` (the real number of spaces) and `VOTE_SALT`.
+   `npm install && npm test` must print **ALL TESTS PASSED**, then `npm start`.
+2. **Vote brands**: `cd server && npm run seed:vote-brands -- https://api.spotontop.com` adds the 12 starting brands.
+3. **Website**: set `VITE_API_BASE_URL=https://api.spotontop.com` in the hosting environment, then `npm run build`.
+   The host must serve `index.html` for unknown paths (needed for `/terms`, `/privacy`, `/disclaimer`, `/banner-submit`).
+4. **DNS for email**: add SPF, DKIM and DMARC for spotontop.com, otherwise quote emails land in spam.
+5. **Owner details** (all in [`src/config/site.js`](src/config/site.js)): social profile URLs, grievance officer name,
+   optional GST/CIN. Set `LEGAL_DRAFT = false` once the lawyer has approved the Terms and Privacy text
+   (the text itself is in `src/content/legal.js`).
+6. **Test**: one quote, one waitlist signup and one banner (Submitted → Approved → Paid → Live). Check both emails each time.
+
+### Where things are
+| What | Where |
+|---|---|
+| Company, emails, social links, grievance officer | `src/config/site.js` |
+| Header + footer menu names (one list) | `src/config/navigation.js` |
+| Backend endpoints, and which ones are live | `src/config/api.config.js` (`backend: true`) |
+| Terms / Privacy / Disclaimer text | `src/content/legal.js` → `src/pages/LegalPage.jsx` |
+| Quote lines, price maths, backend payload | `src/utils/quote.js` |
+| "Your details" window | `src/components/modals/QuoteDetailsModal.jsx` |
+| Banner form + private edit page | `src/pages/BannerSubmitPage.jsx` (route `/banner-submit`) |
+| Weekly vote | `src/components/sections/CommunityPick.jsx` |
+| Free spaces counter | `src/hooks/useSpaces.js`, `src/components/ui/SpacesLeft.jsx` |
+| "This space is free" banners (15 designs) | `src/components/ui/EmptySlot.jsx`, `src/config/emptySlotHooks.js` |
+| Poster PNGs for Instagram/WhatsApp/print | `SpotOnTop-extras/marketing/empty-slot-posters/` (next to this folder) |
+| One brand record per brand (name, views, clicks…) | `src/demo-data/brands.js` |
+
+All numbers on the site are still demo numbers. Keep the "Sample data · demo" tags until real analytics are connected.
+
+### Admin panel (the team's CRM)
+There are two ways to open the same three screens: **Leads** (quote requests + waitlist, stages, owner, notes, CSV export),
+**Banners** (review, amount, payment reference, Approved → Paid → Live) and **Brands** (the weekly vote: add, edit, hide, show).
+
+| | Address | Sign-in |
+|---|---|---|
+| Built into the server | `https://api.spotontop.com/admin/` | browser login box (`ADMIN_USER` / `ADMIN_PASS` from `server/.env`) |
+| Built into the website | `https://spotontop.com/admin` | the site's own login form (same username and password) |
+
+The website version needs `VITE_API_BASE_URL` set and the website address in `ALLOWED_ORIGINS` (`server/.env`).
+It is not linked from the public site and is hidden from search engines. Code: `src/pages/admin/`, `src/services/adminApi.js`,
+`src/styles/admin.css`; server pages: `server/public/*.html`.

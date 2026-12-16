@@ -4,4 +4,8 @@ dist
 *.log
 .env
 .env.local
+.env.example
 .ssh/
+
+# server (never commit secrets, the database or uploaded images)
+server/data

@@ -1,0 +1,314 @@
+[
+  {
+    "code": "C01",
+    "slug": "food-and-beverages",
+    "name": "Food & Beverages",
+    "group": "Food & Drink"
+  },
+  {
+    "code": "C02",
+    "slug": "restaurants-and-cafes",
+    "name": "Restaurants & Cafes",
+    "group": "Food & Drink"
+  },
+  {
+    "code": "C03",
+    "slug": "bakery-and-sweets",
+    "name": "Bakery & Sweets",
+    "group": "Food & Drink"
+  },
+  {
+    "code": "C04",
+    "slug": "grocery-and-staples",
+    "name": "Grocery & Staples",
+    "group": "Food & Drink"
+  },
+  {
+    "code": "C05",
+    "slug": "fresh-produce-and-fruits",
+    "name": "Fresh Produce & Fruits",
+    "group": "Food & Drink"
+  },
+  {
+    "code": "C06",
+    "slug": "health-and-wellness",
+    "name": "Health & Wellness",
+    "group": "Health"
+  },
+  {
+    "code": "C07",
+    "slug": "hospitals-and-clinics",
+    "name": "Hospitals & Clinics",
+    "group": "Health"
+  },
+  {
+    "code": "C08",
+    "slug": "pharma-and-medical-devices",
+    "name": "Pharma & Medical Devices",
+    "group": "Health"
+  },
+  {
+    "code": "C09",
+    "slug": "sports-and-fitness",
+    "name": "Sports & Fitness",
+    "group": "Health"
+  },
+  {
+    "code": "C10",
+    "slug": "beauty-and-personal-care",
+    "name": "Beauty & Personal Care",
+    "group": "Beauty & Fashion"
+  },
+  {
+    "code": "C11",
+    "slug": "skincare-and-cosmetics",
+    "name": "Skincare & Cosmetics",
+    "group": "Beauty & Fashion"
+  },
+  {
+    "code": "C12",
+    "slug": "perfume-and-attar",
+    "name": "Perfume & Attar",
+    "group": "Beauty & Fashion"
+  },
+  {
+    "code": "C13",
+    "slug": "fashion-and-apparel",
+    "name": "Fashion & Apparel",
+    "group": "Beauty & Fashion"
+  },
+  {
+    "code": "C14",
+    "slug": "footwear-and-accessories",
+    "name": "Footwear & Accessories",
+    "group": "Beauty & Fashion"
+  },
+  {
+    "code": "C15",
+    "slug": "jewellery-and-watches",
+    "name": "Jewellery & Watches",
+    "group": "Beauty & Fashion"
+  },
+  {
+    "code": "C16",
+    "slug": "home-and-furniture",
+    "name": "Home & Furniture",
+    "group": "Home & Property"
+  },
+  {
+    "code": "C17",
+    "slug": "interior-design",
+    "name": "Interior Design",
+    "group": "Home & Property"
+  },
+  {
+    "code": "C18",
+    "slug": "real-estate-and-property",
+    "name": "Real Estate & Property",
+    "group": "Home & Property"
+  },
+  {
+    "code": "C19",
+    "slug": "construction-and-building-materials",
+    "name": "Construction & Building Materials",
+    "group": "Home & Property"
+  },
+  {
+    "code": "C20",
+    "slug": "electronics-and-gadgets",
+    "name": "Electronics & Gadgets",
+    "group": "Technology"
+  },
+  {
+    "code": "C21",
+    "slug": "it-hardware-and-networking",
+    "name": "IT Hardware & Networking",
+    "group": "Technology"
+  },
+  {
+    "code": "C22",
+    "slug": "software-and-saas",
+    "name": "Software & SaaS",
+    "group": "Technology"
+  },
+  {
+    "code": "C23",
+    "slug": "it-services-and-agencies",
+    "name": "IT Services & Agencies",
+    "group": "Technology"
+  },
+  {
+    "code": "C24",
+    "slug": "telecom-and-internet",
+    "name": "Telecom & Internet",
+    "group": "Technology"
+  },
+  {
+    "code": "C25",
+    "slug": "e-commerce-and-marketplaces",
+    "name": "E-commerce & Marketplaces",
+    "group": "Technology"
+  },
+  {
+    "code": "C26",
+    "slug": "digital-marketing-and-advertising",
+    "name": "Digital Marketing & Advertising",
+    "group": "Media & Events"
+  },
+  {
+    "code": "C27",
+    "slug": "media-and-entertainment",
+    "name": "Media & Entertainment",
+    "group": "Media & Events"
+  },
+  {
+    "code": "C28",
+    "slug": "music-and-creators",
+    "name": "Music & Creators",
+    "group": "Media & Events"
+  },
+  {
+    "code": "C29",
+    "slug": "events-and-weddings",
+    "name": "Events & Weddings",
+    "group": "Media & Events"
+  },
+  {
+    "code": "C30",
+    "slug": "printing-and-stationery",
+    "name": "Printing & Stationery",
+    "group": "Media & Events"
+  },
+  {
+    "code": "C31",
+    "slug": "travel-and-tourism",
+    "name": "Travel & Tourism",
+    "group": "Travel & Transport"
+  },
+  {
+    "code": "C32",
+    "slug": "hotels-and-hospitality",
+    "name": "Hotels & Hospitality",
+    "group": "Travel & Transport"
+  },
+  {
+    "code": "C33",
+    "slug": "transport-and-logistics",
+    "name": "Transport & Logistics",
+    "group": "Travel & Transport"
+  },
+  {
+    "code": "C34",
+    "slug": "automotive-and-vehicles",
+    "name": "Automotive & Vehicles",
+    "group": "Travel & Transport"
+  },
+  {
+    "code": "C35",
+    "slug": "industrial-and-manufacturing",
+    "name": "Industrial & Manufacturing",
+    "group": "Industry & Trade"
+  },
+  {
+    "code": "C36",
+    "slug": "machinery-and-spare-parts",
+    "name": "Machinery & Spare Parts",
+    "group": "Industry & Trade"
+  },
+  {
+    "code": "C37",
+    "slug": "chemicals-and-packaging",
+    "name": "Chemicals & Packaging",
+    "group": "Industry & Trade"
+  },
+  {
+    "code": "C38",
+    "slug": "agriculture-and-farming",
+    "name": "Agriculture & Farming",
+    "group": "Industry & Trade"
+  },
+  {
+    "code": "C39",
+    "slug": "energy-and-solar",
+    "name": "Energy & Solar",
+    "group": "Industry & Trade"
+  },
+  {
+    "code": "C40",
+    "slug": "import-export-and-trade",
+    "name": "Import-Export & Trade",
+    "group": "Industry & Trade"
+  },
+  {
+    "code": "C41",
+    "slug": "education-and-coaching",
+    "name": "Education & Coaching",
+    "group": "Education & Services"
+  },
+  {
+    "code": "C42",
+    "slug": "edtech-and-training",
+    "name": "EdTech & Training",
+    "group": "Education & Services"
+  },
+  {
+    "code": "C43",
+    "slug": "finance-and-fintech",
+    "name": "Finance & Fintech",
+    "group": "Education & Services"
+  },
+  {
+    "code": "C44",
+    "slug": "insurance",
+    "name": "Insurance",
+    "group": "Education & Services"
+  },
+  {
+    "code": "C45",
+    "slug": "legal-and-consulting",
+    "name": "Legal & Consulting",
+    "group": "Education & Services"
+  },
+  {
+    "code": "C46",
+    "slug": "hr-and-recruitment",
+    "name": "HR & Recruitment",
+    "group": "Education & Services"
+  },
+  {
+    "code": "C47",
+    "slug": "toys-kids-and-baby",
+    "name": "Toys, Kids & Baby",
+    "group": "Lifestyle"
+  },
+  {
+    "code": "C48",
+    "slug": "pet-care",
+    "name": "Pet Care",
+    "group": "Lifestyle"
+  },
+  {
+    "code": "C49",
+    "slug": "gifts-and-handicrafts",
+    "name": "Gifts & Handicrafts",
+    "group": "Lifestyle"
+  },
+  {
+    "code": "C50",
+    "slug": "non-profit-and-community",
+    "name": "Non-profit & Community",
+    "group": "Other"
+  },
+  {
+    "code": "C51",
+    "slug": "government-and-psu",
+    "name": "Government & PSU",
+    "group": "Other"
+  },
+  {
+    "code": "C52",
+    "slug": "other",
+    "name": "Other",
+    "group": "Other"
+  }
+]

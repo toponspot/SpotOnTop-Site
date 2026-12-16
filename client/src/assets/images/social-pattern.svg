@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" fill="none" stroke="#FFC72C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Background for the Contact Us "Social links" box: a loose network of social signs. Shown at low opacity. -->
+  <!-- network lines -->
+  <g stroke-width="1.2" stroke-dasharray="4 6">
+    <path d="M70 70 L190 120 L300 60 L420 115 L535 65"/>
+    <path d="M190 120 L150 245 L300 280 L455 240 L420 115"/>
+    <path d="M300 60 L300 280"/>
+    <path d="M70 70 L40 200 L150 245"/>
+    <path d="M535 65 L565 205 L455 240"/>
+  </g>
+  <g fill="#FFC72C" stroke="none">
+    <circle cx="190" cy="120" r="4"/><circle cx="420" cy="115" r="4"/><circle cx="150" cy="245" r="4"/>
+    <circle cx="455" cy="240" r="4"/><circle cx="40" cy="200" r="3"/><circle cx="565" cy="205" r="3"/>
+  </g>
+  <!-- heart -->
+  <path d="M70 86c-12-9-22-16-22-26a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 10-10 17-22 26z"/>
+  <!-- chat bubble -->
+  <path d="M276 40h48a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10h-30l-14 12v-12h-4a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z"/>
+  <path d="M286 58h28M286 68h18"/>
+  <!-- thumbs up -->
+  <path d="M520 92V62m0 30h-10V62h10m0 30h24a6 6 0 0 0 6-5l4-18a6 6 0 0 0-6-7h-16l3-12a6 6 0 0 0-11-4l-4 16"/>
+  <!-- share (three nodes) -->
+  <circle cx="134" cy="262" r="8"/><circle cx="168" cy="244" r="8"/><circle cx="168" cy="282" r="8"/>
+  <path d="M141 258l20-10M141 266l20 12"/>
+  <!-- @ sign -->
+  <circle cx="300" cy="280" r="10"/>
+  <path d="M310 280v5a7 7 0 0 0 14 0v-5a24 24 0 1 0-9 19"/>
+  <!-- camera -->
+  <rect x="434" y="222" width="42" height="34" rx="10"/>
+  <circle cx="455" cy="239" r="9"/>
+  <circle cx="468" cy="229" r="1.5" fill="#FFC72C" stroke="none"/>
+  <!-- bell -->
+  <path d="M190 104a14 14 0 0 0-14 14v8l-5 7h38l-5-7v-8a14 14 0 0 0-14-14z" transform="translate(0 -6)"/>
+  <!-- star -->
+  <path d="M420 99l4.5 9 10 1.5-7.2 7 1.7 10-9-4.7-9 4.7 1.7-10-7.2-7 10-1.5z" transform="translate(0 -2)"/>
+  <!-- small sparkles -->
+  <path d="M40 186v-8M36 182h8M565 191v-8M561 187h8M240 190v-8M236 186h8M370 170v-8M366 166h8" stroke-width="1.5"/>
+</svg>

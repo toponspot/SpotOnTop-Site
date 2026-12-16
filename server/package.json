@@ -1,0 +1,21 @@
+{
+  "name": "spot-on-top-backend",
+  "version": "1.0.0",
+  "description": "Spot On Top API: quote requests, waitlist, banners, weekly vote and the admin panel",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/smoke.test.js && node tests/final-build.test.js",
+    "seed:demo": "node scripts/seed-demo.js",
+    "seed:vote-brands": "node scripts/seed-vote-brands.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.21.0",
+    "nodemailer": "^6.9.16",
+    "pdfkit": "^0.15.0"
+  }
+}

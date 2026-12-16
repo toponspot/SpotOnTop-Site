@@ -1,0 +1,36 @@
+/* Spot On Top footer (design from the Fix Pack, footer.css). Colours follow the site's dark/light theme. */
+.sot-footer{--tx:#F5F4EE;--mu:#A8A69C;--line:#3d3d3a;--card:#30302E;--y:#FFC72C;--footer-bg:#1f1f1d}
+:root.light .sot-footer{--tx:#262624;--mu:#6f6d64;--line:#E3E0D5;--card:#fff;--footer-bg:#F1EFE6}
+.sot-f-logo .lt{display:none}:root.light .sot-f-logo .lt{display:inline}:root.light .sot-f-logo .dk{display:none}
+.sot-f-logo img{display:block;height:34px;width:auto}
+.sot-f-inner{padding-top:56px;padding-bottom:28px}
+.sot-footer{background:var(--footer-bg,#1f1f1d);color:var(--tx,#F5F4EE);border-top:1px solid var(--line,#3d3d3a);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.sot-f-grid{display:grid;grid-template-columns:1.5fr .9fr 1.3fr 1fr 1fr;gap:36px}
+.sot-f-brand p{color:var(--mu,#A8A69C);font-size:14px;line-height:1.6;margin:14px 0 0;max-width:320px}
+.sot-f-co{font-size:12.5px!important}.sot-f-co b{color:var(--tx,#F5F4EE);font-weight:700}
+.sot-f-col{display:flex;flex-direction:column;gap:11px}
+.sot-f-col h4{margin:0 0 6px;font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--y,#FFC72C)}
+.sot-f-col a,.sot-f-col span.soc{color:var(--tx,#F5F4EE);text-decoration:none;font-size:14px;opacity:.9}.sot-f-col a:hover,.sot-f-bar a:hover{color:var(--y,#FFC72C);opacity:1}
+.sot-f-col small{color:var(--mu,#A8A69C);font-size:12px;line-height:1.5}
+/* .soc = a social/e-mail row. Without a profile URL yet it is a plain (non-clickable) element with the same look. */
+.soc{display:flex;align-items:center;gap:12px}
+.soc svg{width:48px;height:48px;padding:12px;border:1px solid var(--line,#3d3d3a);border-radius:12px;background:var(--card,#30302E);color:var(--y,#FFC72C);flex:none}
+a.soc:hover svg{border-color:var(--y,#FFC72C)}
+.sot-f-bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:44px;padding-top:20px;border-top:1px solid var(--line,#3d3d3a);color:var(--mu,#A8A69C);font-size:13px}
+.sot-f-bar a{color:var(--mu,#A8A69C);text-decoration:none}.sot-f-legal{display:flex;gap:20px;flex-wrap:wrap}
+.sot-f-top{margin-left:auto;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;color:var(--mu);cursor:pointer}.sot-f-top:hover{color:var(--y)}.sot-f-top svg{width:14px;height:14px}
+.sot-f-note{margin:14px 0 0;font-size:12px;color:var(--mu,#A8A69C)}.sot-f-note a{color:var(--y,#FFC72C)}
+@media(max-width:980px){.sot-f-grid{grid-template-columns:1fr 1fr}.sot-f-brand{grid-column:1/-1}}
+@media(max-width:560px){
+  .soc svg{width:36px;height:36px;padding:9px;border-radius:10px}
+  .soc{gap:10px}
+  .sot-f-inner{padding-top:40px}
+  .sot-f-grid{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .sot-f-brand{grid-column:1/-1;order:1}
+  .sot-f-grid>.sot-f-col:nth-of-type(2){grid-column:1/-1;order:3}   /* Contact */
+  .sot-f-grid>nav.sot-f-col{grid-column:1/-1;order:5}               /* Explore */
+  .sot-f-grid>nav.sot-f-col a{display:inline-block;width:48%}
+  .sot-f-grid>.sot-f-col:nth-of-type(3){order:4}.sot-f-grid>.sot-f-col:nth-of-type(4){order:4}
+  .sot-f-top{margin-left:0}
+}
+@media(max-width:360px){.sot-f-grid>.sot-f-col a.soc span,.sot-f-col span.soc span{font-size:13px}}
