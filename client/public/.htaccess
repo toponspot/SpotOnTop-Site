@@ -1,0 +1,11 @@
+# Single-page app: the site has one index.html and React Router picks the page from the address.
+# Without this, opening /admin, /connect, /about... directly (or refreshing) returns the host's 404 page.
+# Real files and folders (assets, icons, media, favicon) are still served as they are.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
