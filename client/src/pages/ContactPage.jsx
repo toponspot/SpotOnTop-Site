@@ -12,7 +12,7 @@ import { FAQ_ALL } from '../content/pageContent';
 import { fillText } from '../content/fill';
 import { useApiMutation } from '../hooks/useApiMutation';
 import { getTracking } from '../utils/tracking';
-import officePhoto from '../assets/images/office.webp';
+import officePhoto from '../assets/images/office.png';
 import socialPattern from '../assets/images/social-pattern.svg';
 
 const LABELS = { linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' };

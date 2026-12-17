@@ -4,7 +4,7 @@ import { Placeholder } from '../components/ui/Fill';
 import { useApiQuery } from '../hooks/useApiQuery';
 import { fillText } from '../content/fill';
 import { formatNumber } from '../utils/currency';
-import officePhoto from '../assets/images/office.webp';
+import officePhoto from '../assets/images/office.png';
 import founderPhoto from '../assets/images/founder.webp';
 
 /**
