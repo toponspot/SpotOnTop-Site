@@ -33,7 +33,8 @@ export const SITE = {
   /** TODO (owner will send): real profile URLs. Use "Aryan" or "Founder" for the founder links, never the legal name. */
   social: {
     // Company LinkedIn (supplied 15 Dec 2026) uses the public page URL, not the /admin/dashboard/ link, which only admins can open.
-    company: { linkedin: 'https://www.linkedin.com/company/146939245/', facebook: 'https://www.facebook.com/profile.php?id=61596227360057', instagram: 'https://www.instagram.com/spotontop2026/' },
+    // Facebook and Instagram links removed for now (owner, 23 Dec 2026): icons still show, unlinked. Paste the URLs here to link them again.
+    company: { linkedin: 'https://www.linkedin.com/company/146939245/', facebook: '', instagram: '' },
     // Hemant Mehta's personal LinkedIn (supplied 15 Dec 2026): a person's profile, so it sits under founder.
     founder: { linkedin: 'https://www.linkedin.com/in/hemant-mehta-517316448/', instagram: '', facebook: '' },
   },

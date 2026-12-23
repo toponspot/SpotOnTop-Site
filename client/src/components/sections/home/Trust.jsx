@@ -1,6 +1,6 @@
 import { SITE } from '../../../config/site';
 import { FOUNDING_PARTNER_LOGOS } from '../../../content/pageContent';
-import founderPhoto from '../../../assets/images/founder.webp';
+import founderPhoto from '../../../assets/images/founder-avatar.svg';
 import { Fill } from '../../ui/Fill';
 import { Section } from '../../ui/Section';
 

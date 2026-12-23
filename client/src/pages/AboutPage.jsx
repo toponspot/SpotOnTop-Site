@@ -5,7 +5,7 @@ import { useApiQuery } from '../hooks/useApiQuery';
 import { fillText } from '../content/fill';
 import { formatNumber } from '../utils/currency';
 import officePhoto from '../assets/images/office.png';
-import founderPhoto from '../assets/images/founder.webp';
+import founderPhoto from '../assets/images/founder-avatar.svg';
 
 /**
  * /about: built exactly from the spec wireframe (page 21, blocks 1–10).
@@ -56,7 +56,7 @@ export function AboutPage() {
       {/* 3 · Founder's journey: photo left, quote + 5 milestones right */}
       <Block kicker="Founder’s journey" tone="b">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1fr)] lg:gap-8">
-          {/* F006: founder photo supplied by the owner, 15 Dec 2026. On desktop it stretches to the milestones' height so
+          {/* F006: placeholder avatar until the owner sends a new founder photo (23 Dec 2026). On desktop it stretches to the milestones' height so
               top and bottom edges line up; the name sits on the photo so it does not add height below it. */}
           <figure className="relative m-0 aspect-square overflow-hidden rounded-lg border border-line lg:aspect-auto lg:h-full">
             <img src={founderPhoto} alt="Hemant Mehta, Founder" width={800} height={800} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />

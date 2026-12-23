@@ -63,7 +63,8 @@ function ContactForm() {
 export function ContactPage() {
   usePageMeta('Contact Us', 'Talk to a real person at Spot On Top: sales@spotontop.com, Mumbai.');
   // Company accounts only. The founder's LinkedIn was removed from this block on request (15 Dec 2026); it stays in the footer.
-  const social = Object.entries(SITE.social.company).filter(([, url]) => url).map(([k, url]) => [k, k, url, `Spot On Top on ${LABELS[k] || k}`]);
+  // A network without a URL still shows its icon, but not as a link (same as the footer).
+  const social = Object.entries(SITE.social.company).map(([k, url]) => [k, k, url, `Spot On Top on ${LABELS[k] || k}`]);
   return (
     <>
       {/* 1 · Hero */}
@@ -105,16 +106,22 @@ export function ContactPage() {
               <ul className="relative mt-4 flex flex-wrap items-center justify-center gap-3">
                 {social.map(([k, network, url, label]) => (
                   <li key={k}>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      title={label}
-                      className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-ink-900 text-fg transition-colors hover:border-gold hover:text-accent [&>svg]:h-6 [&>svg]:w-6"
-                    >
-                      {SOCIAL_ICONS[network]}
-                    </a>
+                    {url ? (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                        title={label}
+                        className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-ink-900 text-fg transition-colors hover:border-gold hover:text-accent [&>svg]:h-6 [&>svg]:w-6"
+                      >
+                        {SOCIAL_ICONS[network]}
+                      </a>
+                    ) : (
+                      <span role="img" aria-label={label} className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-ink-900 text-fg [&>svg]:h-6 [&>svg]:w-6">
+                        {SOCIAL_ICONS[network]}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
