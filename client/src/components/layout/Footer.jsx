@@ -49,11 +49,9 @@ export function Footer() {
               <img className="dk" src="/assets/logo-dark.png" alt="Spot On Top" height="34" />
               <img className="lt" src="/assets/logo-light.png" alt="" height="34" />
             </Link>
-            <p>A billboard-style ad marketplace connecting brands with audiences across India and the USA.</p>
+            <p>A business ecosystem platform where brands, creators, local shops and shoppers meet, across India and the USA.</p>
             <p className="sot-f-co">
               A product of <b>{SITE.company}</b>
-              <br />
-              {SITE.address}
               {(SITE.registration.gst || SITE.registration.cin) && (
                 <>
                   <br />
@@ -94,9 +92,7 @@ export function Footer() {
 
           <div className="sot-f-col">
             <h4>Founder</h4>
-            {['linkedin', 'instagram', 'facebook'].map((network) => (
-              <Social key={network} network={network} url={social.founder[network]} who="Founder" />
-            ))}
+            <Social network="linkedin" url={social.founder.linkedin} who="Founder" />
           </div>
         </div>
 

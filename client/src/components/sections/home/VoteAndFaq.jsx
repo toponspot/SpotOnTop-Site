@@ -8,7 +8,7 @@ import { cn } from '../../../utils/cn';
 import { formatNumber } from '../../../utils/currency';
 import { Skeleton } from '../../ui/AsyncState';
 import { Container } from '../../ui/Container';
-import { DemoBadge } from '../../ui/DemoBadge';
+import { DemoBadge, DemoTag } from '../../ui/DemoBadge';
 
 function timeLeft(closesAt, now) {
   const ms = Math.max(0, Date.parse(closesAt) - now);
@@ -23,6 +23,7 @@ function VoteReport() {
   const data = query.data;
   return (
     <div id="community-pick" aria-labelledby="vote-report-title">
+      <DemoTag data={data} large className="mb-4" />
       <p className="caps text-[11px] font-extrabold text-accent sm:text-xs">Community · this week</p>
       <h2 id="vote-report-title" className="mt-3 text-[28px] font-extrabold leading-[1.08] tracking-[-0.035em] text-fg sm:text-[36px] lg:text-[40px]">Top 3 brands by vote</h2>
       <ol className="mt-4 space-y-2 sm:mt-6 sm:space-y-2.5">
@@ -39,7 +40,7 @@ function VoteReport() {
       </Link>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-fg-subtle">
         <span>Weekly vote report · read-only on Home{data?.closesAt ? ` · closes in ${timeLeft(data.closesAt, now)}` : ''}</span>
-        <DemoBadge data={data} />
+        <DemoBadge data={data} large />
       </p>
     </div>
   );

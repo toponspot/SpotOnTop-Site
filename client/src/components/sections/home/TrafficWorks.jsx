@@ -72,14 +72,14 @@ export function TrafficWorks({ home, range, onRange }) {
               })}
               {!interests.length && <li className="text-sm text-fg-subtle">No visits with a catalog tag yet.</li>}
             </ul>
-            <DemoBadge data={home} className="mt-3" />
+            <DemoBadge data={home} large className="mt-3" />
           </div>
         </div>
 
         <div className="rounded-lg border border-line bg-ink-800 p-4 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <p className="caps text-[11px] font-extrabold text-accent">Live traffic · India ⇄ USA</p>
-            <DemoBadge data={home} />
+            <DemoBadge data={home} large />
           </div>
           <div className="mt-3 grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-4 sm:mt-4 sm:grid-cols-[minmax(0,1fr)_auto]">
             <Globe cities={GLOBE_CITIES} showLabels={false} className="mx-auto w-full max-w-[260px]" />

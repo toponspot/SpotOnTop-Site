@@ -1,0 +1,36 @@
+/* Spot On Top countdown (supplied in the Home + About Us update pack, Dec 2026). Scoped to .sot-cd.
+   Colours are mapped to the site's tokens here, because the site stores them as RGB channels (--line is "61 61 58",
+   not a colour). This also makes the block follow the light theme. */
+.sot-cd{--sot-card:rgb(var(--ink-800));--sot-line:rgb(var(--line-strong));--sot-txt:rgb(var(--fg));--sot-mut:rgb(var(--fg-muted));--sot-yel:rgb(var(--accent-ink));
+  max-width:760px;margin:0 auto;padding:30px 24px 40px;color:var(--sot-txt);font-family:inherit;line-height:1.45}
+.sot-cd *{box-sizing:border-box}
+.sot-cd[hidden]{display:none!important}
+.sot-cd__kick{color:var(--sot-yel);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.sot-cd__title{font-size:clamp(26px,7vw,42px);line-height:1.08;margin:10px 0;font-weight:800;letter-spacing:-.01em}
+.sot-cd__title em{font-style:normal;white-space:nowrap;color:var(--sot-yel)}
+.sot-cd__sub{color:var(--sot-mut);font-size:16px;max-width:560px}
+.sot-cd__timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 8px}
+.sot-cd__box{background:var(--sot-card);border:1px solid var(--sot-line);border-radius:18px;padding:16px 6px 12px;text-align:center}
+.sot-cd__num{font-size:clamp(28px,9vw,46px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--sot-yel);line-height:1}
+.sot-cd__lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sot-mut);margin-top:8px}
+.sot-cd__note{color:var(--sot-mut);font-size:13px;margin-bottom:22px}
+.sot-cd__ann{display:none;background:var(--sot-card);border:2px solid var(--sot-yel);border-radius:20px;padding:22px 20px;margin:22px 0}
+.sot-cd__ann strong{display:block;font-size:clamp(20px,5.4vw,28px);font-weight:800}
+.sot-cd__ann strong em{font-style:normal;color:var(--sot-yel)}
+.sot-cd__ann p{color:var(--sot-mut);margin-top:6px}
+.sot-cd.is-live .sot-cd__timer,.sot-cd.is-live .sot-cd__note{display:none}
+.sot-cd.is-live .sot-cd__ann{display:block}
+.sot-cd__btn{display:inline-block;margin-top:6px;padding:12px 20px;border-radius:999px;border:1px solid var(--sot-yel);color:var(--sot-yel);font-weight:700;text-decoration:none}
+.sot-cd__hint{display:flex;align-items:center;gap:8px;color:var(--sot-mut);font-size:13px;margin:24px 0 18px}
+.sot-cd__hint i{display:inline-block;width:10px;height:10px;border-right:2px solid var(--sot-yel);border-bottom:2px solid var(--sot-yel);transform:rotate(45deg)}
+.sot-cd__list{display:grid;gap:34px 16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sot-it{display:flex;align-items:center;gap:16px;border:1px dashed var(--sot-line);border-radius:20px;padding:16px;transition:background .4s,border-color .4s}
+.sot-it svg{width:68px;height:68px;flex:none;overflow:visible}
+.sot-it svg *{fill:none;stroke:var(--sot-yel);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sot-it__t{font-weight:700;font-size:17px;opacity:calc(.12 + var(--p,0)*.88);filter:blur(calc((1 - var(--p,0))*4px))}
+.sot-it__tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--sot-yel);color:var(--sot-yel);border-radius:999px;padding:3px 10px;opacity:calc(var(--p,0)*var(--p,0))}
+.sot-it.is-done{background:var(--sot-card);border:1px solid var(--sot-yel)}
+.sot-it.is-done svg *{fill:rgba(255,199,44,.14)}
+.sot-cd__why{margin-top:36px;background:var(--sot-card);border:1px solid var(--sot-line);border-radius:20px;padding:20px}
+.sot-cd__why b{color:var(--sot-yel)}
+@media (prefers-reduced-motion:reduce){.sot-it__t,.sot-it__tag{filter:none}}

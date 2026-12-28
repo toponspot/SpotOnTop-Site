@@ -86,7 +86,6 @@ export function ContactPage() {
               <li><a href={`mailto:${SITE.emails.sales}`} className="hover:text-accent">{SITE.emails.sales}</a></li>
               <li>{SITE.emails.ceo.replace(/^ceo/, 'CEO')}</li>
               <li>Phone / WhatsApp {fillText('F074') || FILL}</li>
-              <li>{SITE.address}</li>
               <li>Reply time: {fillText('F076') || <span className="text-accent">[CONFIRM]</span>}</li>
             </ul>
           </div>

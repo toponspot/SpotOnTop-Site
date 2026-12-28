@@ -9,7 +9,7 @@ import { formatNumber, formatPercent } from '../../../utils/currency';
 import { Skeleton } from '../../ui/AsyncState';
 import { Button } from '../../ui/Button';
 import { Container } from '../../ui/Container';
-import { DemoBadge } from '../../ui/DemoBadge';
+import { DemoBadge, DemoTag } from '../../ui/DemoBadge';
 import { LiveDot } from '../../ui/LiveDot';
 import { CONTACT_CLICKS_ON } from '../../../config/features';
 
@@ -118,10 +118,13 @@ export function HomeHero({ home }) {
                 : <Tile value={today && formatNumber(today.clicks)} label="banner clicks today" />}
               <Tile value={today && formatPercent(today.click_rate)} label="click rate today" />
             </div>
+            {home?.mode === 'demo' && (
+              <p className="mt-3 flex flex-wrap items-center justify-center gap-2"><DemoTag data={home} /><DemoBadge data={home} large /></p>
+            )}
             <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-fg-muted" aria-live="polite">
               <LiveDot />
               <span><b className="text-fg tabular">{home ? formatNumber(home.people_now) : '…'}</b> people on the site right now</span>
-              <DemoBadge data={home} />
+              <DemoTag data={home} />
               {home?.mode === 'live' && home.live_since && <span className="text-xs text-fg-subtle">Live since {home.live_since}</span>}
             </p>
           </div>

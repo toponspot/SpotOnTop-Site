@@ -15,7 +15,7 @@ import { DemoBadge } from '../../ui/DemoBadge';
 import { Section } from '../../ui/Section';
 
 const MAX_CARDS = 5; // + the "Your brand here" slot = 6 cards, then "See all"
-const STATUS_TONE = { Live: 'bg-[#22A55B] text-white', Scheduled: 'bg-iris text-navy', Ended: 'bg-ink-750 text-fg-muted' };
+const STATUS_TONE = { Demo: 'bg-gold text-navy', Live: 'bg-[#22A55B] text-white', Scheduled: 'bg-iris text-navy', Ended: 'bg-ink-750 text-fg-muted' };
 const shortDate = (iso) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) : '');
 const isoIn = (days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
 
@@ -35,16 +35,18 @@ function BannerCard({ banner, demo }) {
   const ink = banner.image ? '#FFFFFF' : inkOn(accent);
   const views = banner.viewsToday ?? 0, clicks = banner.clicksToday ?? 0;
   const catalog = catalogByCode(banner.catalog);
+  // Sample banners must never look like a real client. A real banner keeps its own status and tag.
+  const badge = banner.demo ? 'Demo' : banner.status;
   const visual = (
     <div className="relative aspect-[16/7] overflow-hidden" style={{ background: banner.image ? '#111' : `linear-gradient(135deg, ${accent}, ${accent}CC)`, color: ink }}>
       {banner.image && <img src={banner.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
       {banner.image && <span className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/5" aria-hidden="true" />}
-      <span className={cn('absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold', STATUS_TONE[banner.status] || STATUS_TONE.Live)}>
-        {banner.status === 'Live' && <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />}
-        {banner.status?.toUpperCase()}
+      <span className={cn('absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold', STATUS_TONE[badge] || STATUS_TONE.Live)}>
+        {badge === 'Live' && <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />}
+        {badge?.toUpperCase()}
       </span>
       <div className="relative flex h-full flex-col justify-end p-4">
-        <p className="caps text-[10px] font-extrabold opacity-85">{banner.foundingPartner ? 'Founding Partner' : 'Sponsored'}</p>
+        <p className="caps text-[10px] font-extrabold opacity-85">{banner.demo ? 'Sample banner' : banner.foundingPartner ? 'Founding Partner' : 'Sponsored'}</p>
         <h3 className="mt-1 text-xl font-extrabold leading-tight tracking-[-0.02em] sm:text-2xl">{banner.brandName}</h3>
         <p className="mt-0.5 line-clamp-1 text-xs opacity-90">{banner.pitch}</p>
       </div>
@@ -122,7 +124,7 @@ export function LiveBoard({ home }) {
           </span>
         )}
         {empty && <span>No banner is live yet. Founding Partner places are open.</span>}
-        <DemoBadge data={demo ? { mode: 'demo' } : null} />
+        <DemoBadge data={demo ? { mode: 'demo' } : null} large />
         <Link to="/brands" className="ml-auto inline-flex items-center gap-1 font-bold text-accent hover:underline">
           See all brands <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>

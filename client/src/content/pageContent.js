@@ -37,7 +37,7 @@ export const DRAFTS = {
     { title: 'We approve and you pay', text: 'Our team checks your details, sends the quote, then the payment details.' },
     { title: 'Your banner goes live', text: 'It goes live on the agreed date with its own live views and clicks.' },
   ],
-  F029: 'Kanji Moraji Bldg, 9 Keshavji Naik Rd, Mumbai 400009 · sales@spotontop.com',
+  F029: 'sales@spotontop.com',
   F031: 'Ready to be seen on top?',
   // Connect
   F034: 'One vote per person per week. Votes close Sunday 23:59 IST [to be confirmed]. The top 3 are shown on Home.',
@@ -130,8 +130,8 @@ export const DRAFTS = {
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
   F025: 'We do not promise sales. We give you proof, and you decide.',
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
-  F026: 'No fake followers, no bought traffic. Paid spots are clearly marked "Sponsored".',
-  // Founder broadcast script (draft, needs Hemant/Aryan approval). New key: About Us · Where we are, text above the address.
+  F026: 'No fake followers. Real people, counted openly. Paid traffic is always shown in the split, and paid spots are clearly marked "Sponsored".',
+  // Founder broadcast script (draft, needs Hemant/Aryan approval). New key: About Us · Where we are, text above the email.
   NEW_ABOUT_WHERE: 'Spot On Top starts in India, our main focus, with a small test in the USA. We settle in one place first, then grow.',
 
   // Home

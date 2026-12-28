@@ -1,14 +1,19 @@
+import { ArrowRight } from 'lucide-react';
+import { Countdown } from '../components/sections/Countdown';
 import { FinalCta } from '../components/sections/home/FinalCta';
 import { Block, Card, PageHero, TextLines, usePageMeta } from '../components/page/PageParts';
+import { Badge } from '../components/ui/Badge';
 import { Placeholder } from '../components/ui/Fill';
+import { useUI } from '../context/UIContext';
 import { useApiQuery } from '../hooks/useApiQuery';
 import { fillText } from '../content/fill';
 import { formatNumber } from '../utils/currency';
-import officePhoto from '../assets/images/office.png';
-import founderPhoto from '../assets/images/founder-avatar.svg';
+import businessImg from '../assets/images/about-business.png';
+import customerImg from '../assets/images/about-customer.png';
 
 /**
- * /about: built exactly from the spec wireframe (page 21, blocks 1–10).
+ * /about: spec wireframe (page 21) plus the Dec 2026 update: Founder's journey, address and office photo removed;
+ * "Problems we are solving", "For Customers / For Businesses" and the full countdown added.
  * A slot with text shows the text; an empty slot shows the wireframe's dashed box with the wireframe's own wording.
  */
 
@@ -24,8 +29,37 @@ const daysSince = (iso) => {
   return Number.isFinite(start) ? Math.max(1, Math.floor((Date.now() - start) / 86400000) + 1) : null;
 };
 
+const SOON = <Badge tone="gold" size="sm">Coming soon</Badge>;
+
+/** Final copy from the update pack: do not reword. The third value marks what is not built yet. */
+const PROBLEMS = [
+  ['Good brands stay invisible', 'Even very good brands get lost in the noise. We give them a visible spot in front of real visitors.'],
+  ['Ad money comes back with no proof', 'Every banner has its own live views and clicks, counted openly.'],
+  ['India and the USA rarely meet', 'One site, with visitors from India and the USA. A US brand entering India, or an Indian brand entering the USA, can place a banner.'],
+  ['Shoppers should not pay to find a discount', 'Coupons on Spot On Top will be free for shoppers.', true],
+  ['Businesses get only a plain listing', 'We are building catalog-wise sections, deals and creators, so businesses are seen and connected, not just listed.', true],
+];
+
+function Audience({ img, title, tag, points, children }) {
+  return (
+    <Card className="flex flex-col">
+      <div className="flex items-center gap-3 sm:gap-4">
+        {/* The supplied picture is a circle on a square: scaled so only the circle shows. */}
+        <span className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-line-strong sm:h-20 sm:w-20"><img src={img} alt="" width={600} height={600} className="h-full w-full scale-[1.31]" /></span>
+        <h3 className="text-xl font-extrabold text-fg">{title}</h3>
+        <Badge tone="neutral" size="sm">{tag}</Badge>
+      </div>
+      <ul className="mb-6 mt-5 space-y-2 text-fg">
+        {points.map((p) => <li key={p} className="flex items-center gap-3"><span className="h-2 w-2 shrink-0 rounded-full bg-gold" aria-hidden="true" />{p}</li>)}
+      </ul>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 font-extrabold">{children}</div>
+    </Card>
+  );
+}
+
 export function AboutPage() {
-  usePageMeta('About Us', 'Why Spot On Top exists, the founder journey and the company behind it.');
+  const { openBooking } = useUI();
+  usePageMeta('About Us', 'Why Spot On Top exists, the problems we are solving and what is coming next.');
   const home = useApiQuery('homeStats', { range: 90 }).data;
   const board = useApiQuery('bannerBoard').data;
   // Block 7: real numbers only after go-live; "—" until then.
@@ -53,29 +87,42 @@ export function AboutPage() {
         </div>
       </Block>
 
-      {/* 3 · Founder's journey: photo left, quote + 5 milestones right */}
-      <Block kicker="Founder’s journey" tone="b">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1fr)] lg:gap-8">
-          {/* F006: placeholder avatar until the owner sends a new founder photo (23 Dec 2026). On desktop it stretches to the milestones' height so
-              top and bottom edges line up; the name sits on the photo so it does not add height below it. */}
-          <figure className="relative m-0 aspect-square overflow-hidden rounded-lg border border-line lg:aspect-auto lg:h-full">
-            <img src={founderPhoto} alt="Hemant Mehta, Founder" width={800} height={800} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
-            {fillText('F007') && (
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-4 pt-10 font-extrabold text-[#F5F4EE]">{fillText('F007')}</figcaption>
-            )}
-          </figure>
-          <div className="flex flex-col gap-3">
-            <Slot id="F008" label="Quote" note="1–2 lines in his own words [FILL]" className="!py-4">
-              {(t) => <blockquote className="rounded-lg border border-line bg-ink-800 px-5 py-4 text-center text-lg font-bold text-fg">“{t}”</blockquote>}
-            </Slot>
-            {['F009', 'F010', 'F011', 'F012', 'F013'].map((id, i) => (
-              <Slot key={id} id={id} label={`Milestone ${i + 1}`} note="Year + 1 line [FILL]" className="!py-4">
-                {(t) => <div className="rounded-lg border border-line bg-ink-800 px-5 py-4 text-center"><p className="caps text-[11px] font-extrabold text-accent">Milestone {i + 1}</p><p className="mt-1 text-fg">{t}</p></div>}
-              </Slot>
-            ))}
-          </div>
+      {/* 3 · Problems we are solving */}
+      <Block kicker="Problems we are solving" tone="b">
+        <div className="grid gap-4 md:grid-cols-6">
+          {PROBLEMS.map(([title, text, soon], i) => (
+            <Card key={title} className={i < 3 ? 'md:col-span-2' : 'md:col-span-3'}>
+              <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                <h3 className="text-lg font-extrabold text-fg">{title}</h3>
+                {soon && SOON}
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-fg-muted">{text}</p>
+            </Card>
+          ))}
         </div>
       </Block>
+
+      {/* For Customers / For Businesses. Pictures and B2C / B2B tags will be revised later. */}
+      <Block tone="a">
+        <div className="text-center">
+          <h2 className="text-[26px] font-extrabold leading-[1.1] tracking-[-0.03em] text-fg sm:text-[34px]">SPOT ON TOP</h2>
+          <p className="mt-2 text-xl font-extrabold text-accent">Discover • Save • Grow</p>
+          <p className="mt-2 text-fg-muted">One platform. Two different experiences.</p>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <Audience img={customerImg} title="For Customers" tag="B2C" points={['Discover offers', 'Find brands', 'Use coupons', 'Save money']}>
+            {/* Offers are not live yet: shown, but not a link. */}
+            <span className="inline-flex items-center gap-1 text-mint-ink">Explore Offers <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+            {SOON}
+          </Audience>
+          <Audience img={businessImg} title="For Businesses" tag="B2B" points={['List your brand', 'Promote products', 'Get visibility', 'Reach more customers']}>
+            <button type="button" onClick={() => openBooking()} className="inline-flex items-center gap-1 text-iris-ink hover:underline">Register Your Brand <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+          </Audience>
+        </div>
+      </Block>
+
+      {/* Countdown, full version (id="coming-soon": the Home button links here) */}
+      <Countdown full className="bg-section-b" />
 
       {/* 4 · The company behind it */}
       {/* <Block kicker="The company behind it" title="Orator Hype Private Limited" tone="a">
@@ -138,18 +185,12 @@ export function AboutPage() {
         </div>
       </Block> */}
 
-      {/* 9 · Where we are: text left, map link / office photo right */}
+      {/* 9 · Where we are: no address and no office photo (Dec 2026 update) */}
       <Block kicker="Where we are" tone="b">
-        <div className="grid items-center gap-6 md:grid-cols-2">
-          <div>
-            {fillText('NEW_ABOUT_WHERE')
-              ? <p className="text-sm leading-relaxed text-fg-muted">{fillText('NEW_ABOUT_WHERE')}</p>
-              : <TextLines count={3} label="Text to be supplied" />}
-            <p className="mt-4 text-sm leading-relaxed text-fg-muted">{fillText('F029')}</p>
-          </div>
-          {/* F030: office photo supplied by the owner, 15 Dec 2026 */}
-          <img src={officePhoto} alt="The Spot On Top office" width={1600} height={900} loading="lazy" decoding="async" className="aspect-video w-full rounded-lg border border-line object-cover" />
-        </div>
+        {fillText('NEW_ABOUT_WHERE')
+          ? <p className="max-w-3xl text-lg font-bold leading-relaxed text-fg">{fillText('NEW_ABOUT_WHERE')}</p>
+          : <TextLines count={3} label="Text to be supplied" />}
+        <p className="mt-4"><a href={`mailto:${fillText('F029')}`} className="font-extrabold text-accent hover:underline">{fillText('F029')}</a></p>
       </Block>
 
       {/* 10 · Closing */}
