@@ -89,7 +89,7 @@ export function HowItWorks() {
         <div role="tablist" aria-label="Booking steps" aria-orientation="vertical" className="flex flex-col gap-3 lg:gap-4">
           {HOW_IT_WORKS_STEPS.map((step, index) => {
             const active = index === activeIndex;
-            // Steps already played stay lit with a full gold bar; upcoming steps stay dim.
+            // Steps already played stay lit with a full red bar; upcoming steps stay dim.
             const done = index < activeIndex;
             const lit = active || done;
             return (
@@ -104,7 +104,7 @@ export function HowItWorks() {
                 className={cn(
                   'relative overflow-hidden rounded-xl border px-5 py-4 text-left transition-colors sm:py-5',
                   lit && 'pb-8 sm:pb-9',
-                  active && 'border-gold bg-ink-800',
+                  active && 'border-brand bg-ink-800',
                   done && 'border-ink-800 bg-ink-800',
                   !lit && 'border-line bg-transparent hover:border-line-strong',
                 )}
@@ -128,7 +128,7 @@ export function HowItWorks() {
                     className="absolute inset-x-5 bottom-3.5 h-1 overflow-hidden rounded-full bg-line"
                   >
                     <span
-                      className="block h-full origin-left rounded-full bg-gradient-to-r from-[#F2B100] to-[#FFD24D] transition-transform duration-100 ease-linear"
+                      className="block h-full origin-left rounded-full bg-brand transition-transform duration-100 ease-linear"
                       style={{ transform: `scaleX(${done || reduced ? 1 : progress})` }}
                     />
                   </span>

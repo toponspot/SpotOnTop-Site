@@ -19,7 +19,7 @@ function CreativeShell({ className, children }) {
 function SponsoredChip({ brand }) {
   return (
     <span className="inline-flex items-center gap-[0.9cqw] self-start rounded-full bg-black/25 px-[1.6cqw] py-[0.75cqw] text-[length:1.25cqw] font-bold uppercase tracking-[0.08em] text-white">
-      Sponsored <span className="h-[0.55cqw] w-[0.55cqw] rounded-full bg-gold" aria-hidden="true" /> {brand}
+      Sponsored <span className="h-[0.55cqw] w-[0.55cqw] rounded-full bg-[#FFC72C]" aria-hidden="true" /> {brand}
     </span>
   );
 }
@@ -30,7 +30,7 @@ function SeeContactButton({ onClick, label }) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="mt-[3cqw] inline-flex items-center gap-[1.2cqw] self-start rounded-[1.1cqw] bg-white px-[2.6cqw] py-[1.3cqw] text-[length:1.65cqw] font-bold text-navy shadow-lg transition-transform hover:-translate-y-0.5"
+      className="mt-[3cqw] inline-flex items-center gap-[1.2cqw] self-start rounded-[1.1cqw] bg-white px-[2.6cqw] py-[1.3cqw] text-[length:1.65cqw] font-bold text-[#262624] shadow-lg transition-transform hover:-translate-y-0.5"
     >
       See contact <ArrowRight className="h-[2.2cqw] w-[2.2cqw]" aria-hidden="true" />
     </button>
@@ -136,7 +136,7 @@ export function KaveriSilkCreative({ onSeeContact, compact = false, className })
         <h3 className="mt-[2.6cqw] font-sans text-[length:4.7cqw] font-bold leading-[1.06] tracking-[-0.02em] text-white">
           Chennai handloom,
           <br />
-          now woven for <span className="text-gold">New York</span>
+          now woven for <span className="text-[#FFC72C]">New York</span>
         </h3>
         {!compact && (
           <p className="mt-[2cqw] max-w-[40cqw] text-[length:1.6cqw] leading-snug text-white/85">
@@ -210,7 +210,7 @@ export function VedaEstateCreative({ onSeeContact, compact = false, className })
         <h3 className="mt-[2.6cqw] font-sans text-[length:4.7cqw] font-bold leading-[1.06] tracking-[-0.02em] text-white">
           Sea-facing homes,
           <br />
-          in <span className="text-gold">South Mumbai</span>
+          in <span className="text-[#FFC72C]">South Mumbai</span>
         </h3>
         {!compact && (
           <p className="mt-[2cqw] max-w-[40cqw] text-[length:1.6cqw] leading-snug text-white/85">

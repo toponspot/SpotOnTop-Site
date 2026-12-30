@@ -228,3 +228,19 @@ Source: `SpotOnTop-extras/docs/final-build/` (next to the project folder) (spec 
 - **Backend**: new tables settings, catalog, brand_accounts (SOT-BR, name lock), payments (SOT-P), events,
   daily_stats, daily_breakdown, audit_log, members. Go-live rule enforced: approved AND (paid OR free Founding Partner).
   The vote table `brands` is unchanged (advertiser brands are `brand_accounts`). `npm test` runs both test files.
+
+## Update 29 December 2026: rebrand (red, navy, white). OVERRIDES section 6 and any older colour, theme or logo rule
+
+Source: `Spot_On_Top_Rebrand_Change_List.pdf` + `SpotOnTop_Developer_and_Social_Pack/`. State before it: git tag `before-rebrand-2026-12-29`.
+
+- **Theme file** = the variables at the top of `src/styles/index.css` (names in `tailwind.config.js`). Never type a colour in a component.
+  `brand` #D9231E (pressed #B71A16) with `on-brand` white · `accent` = red text (#FF5A54 in dark) · `sun` #FFC800 with `night` text, only for
+  DEMO, small badges, the logo dot and "Instagram" in the source bar · `fg` navy #14151A / white · `section-a` #F4F5F9 / #181A22 · `line` #E1E3EA / #2C2F3B.
+  Never yellow text on white, never white text on yellow. Second button = navy outline (white in dark). Advertiser artwork keeps its own colours.
+- **Light is the default** on a first visit, even when the phone is dark (script in `index.html`; the old auto-saved "dark" is dropped once via `sot:look`).
+  The toggle is remembered in `sot:theme`.
+- **Logo**: `ui/Logo.jsx` shows the pack files in `public/brand/` (`on-light` / `on-dark` classes swap them). Never redraw it. Tagline "Be seen on top", no full stop.
+- **Coming soon**: exactly six cards (`sections/Countdown.jsx`, icons in `ui/FacilityIcons.jsx`), no dates, prices or links. `/coupons /creators /community /news /app`
+  are placeholder pages, not in the menu. Clicks are counted by `trackFeature()` (after consent; server event `feature_click`).
+- **Titles**: "<Page> | Spot On Top". Share image `public/share-image.png`. Emails use `server/src/templates/layout.js`; their logo is `/brand/logo-email.png` on the live site.
+- **Waiting for the owner**: Facebook, Instagram and YouTube URLs (`config/site.js`), the footer company line, the public phone number, the new hero video.

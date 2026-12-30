@@ -40,7 +40,7 @@ function NotifyMe() {
         <Button type="submit" size="md" className="h-12 shrink-0" disabled={isLoading}>Notify me</Button>
       </div>
       <label className="mt-3 flex items-start gap-2 text-xs text-fg-subtle">
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[#FFC72C]" />
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-brand" />
         <span>I agree to the <Link to="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.</span>
       </label>
       {error && <p role="alert" className="mt-2 text-sm font-semibold text-coral-ink">{error}</p>}
@@ -88,7 +88,7 @@ export function ConnectPage() {
                 <Card key={id}>
                   {/* A benefit is { title, text } or one plain line. */}
                   {typeof fillText(id) === 'object'
-                    ? <><p className="text-xl font-extrabold text-fg">{fillText(id).title}</p><p className="mt-3 text-sm leading-relaxed text-fg-muted">{fillText(id).text}</p></>
+                    ? <><p className="text-xl font-extrabold text-fg">{fillText(id).title}</p><p className="mt-3 text-sm leading-relaxed text-fg">{fillText(id).text}</p></>
                     : <p className="text-fg">{fillText(id)}</p>}
                 </Card>
               )
@@ -99,7 +99,7 @@ export function ConnectPage() {
 
       {/* 6 · Join */}
       <Block id="join" tone="a">
-        <div className="rounded-lg border border-gold/70 bg-ink-800 p-5 sm:p-7">
+        <div className="rounded-lg border border-line bg-ink-800 p-5 sm:p-7">
           <h2 className="text-2xl font-extrabold text-fg sm:text-3xl">Join the community</h2>
           <p className="mt-2 text-fg-muted">
             {fillText('F042') ? `Phase 2: ${fillText('F042')}` : fillText('F043') || <>Phase 2: price <span className="text-accent">[FILL]</span> · until then “Coming soon — add your email”</>}
@@ -110,9 +110,9 @@ export function ConnectPage() {
 
       {/* 7 · Chat (phase 2): greyed out */}
       <Block id="chat" kicker="Chat (phase 2)" tone="b">
-        <div className="sot-slot flex min-h-[140px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-gold/40 text-center opacity-70" aria-disabled="true">
-          <span className="caps mb-3 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-4 py-1.5 text-[11px] font-extrabold text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />Coming soon
+        <div className="sot-slot flex min-h-[140px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-line text-center opacity-70" aria-disabled="true">
+          <span className="caps mb-3 inline-flex items-center gap-2 rounded-full border border-accent px-4 py-1.5 text-[11px] font-extrabold text-accent">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />Coming soon
           </span>
           <p className="caps text-[11px] font-extrabold text-accent/80">Chat box</p>
           <p className="mt-1 text-xs text-fg-subtle">members only · email digest · moderation</p>
@@ -122,7 +122,7 @@ export function ConnectPage() {
       {/* 8 · Community rules */}
       <Block id="rules" kicker="Community rules" tone="a">
         {Array.isArray(fillText('F045'))
-          ? <ol className="max-w-3xl list-decimal space-y-2 pl-5 leading-relaxed text-fg-muted marker:font-extrabold marker:text-accent">{fillText('F045').map((rule) => <li key={rule} className="pl-1">{rule}</li>)}</ol>
+          ? <ol className="max-w-3xl list-decimal space-y-2 pl-5 leading-relaxed text-fg marker:font-extrabold marker:text-accent">{fillText('F045').map((rule) => <li key={rule} className="pl-1">{rule}</li>)}</ol>
           : fillText('F045') ? <p className="max-w-3xl whitespace-pre-line text-fg-muted">{fillText('F045')}</p> : <TextLines count={4} label="Community rules: to be supplied (F045)" />}
       </Block>
 

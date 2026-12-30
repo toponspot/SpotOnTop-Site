@@ -3,7 +3,7 @@ import { spacesText, useSpaces } from '../../hooks/useSpaces';
 import { DemoBadge } from './DemoBadge';
 import { Kicker } from './SectionHeader';
 
-/** Small badge next to a price card: "2 of 4 spaces free" (green) or "Fully booked" (grey). Renders nothing until known. */
+/** Small badge next to a price card: "2 of 4 spaces free" (yellow, navy text) or "Fully booked" (grey). Renders nothing until known. */
 export function SpacesBadge({ id, className }) {
   const { byId } = useSpaces();
   const space = byId[id];
@@ -12,7 +12,7 @@ export function SpacesBadge({ id, className }) {
     <span
       className={cn(
         'inline-flex w-fit items-center rounded-md border px-2.5 py-[3px] text-[11px] font-extrabold uppercase tracking-[0.06em]',
-        space.free === 0 ? 'border-line-strong text-fg-subtle' : 'border-mint/55 text-mint-ink',
+        space.free === 0 ? 'border-line-strong text-fg-subtle' : 'border-sun bg-sun text-night',
         className,
       )}
     >
@@ -43,7 +43,7 @@ export function SpacesLeftList({ className }) {
                 <span className={cn('font-extrabold', space.free === 0 ? 'text-fg-subtle' : 'text-accent')}>{spacesText(space)}</span>
               </div>
               <span className="mt-2 block h-1.5 overflow-hidden bg-line" aria-hidden="true">
-                <span className="block h-full bg-gold" style={{ width: `${pct}%` }} />
+                <span className="block h-full bg-brand" style={{ width: `${pct}%` }} />
               </span>
             </li>
           );

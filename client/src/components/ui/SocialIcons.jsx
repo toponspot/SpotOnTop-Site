@@ -10,6 +10,12 @@ export const SOCIAL_ICONS = {
       <path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" />
     </svg>
   ),
+  youtube: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2.8" y="5.5" width="18.4" height="13" rx="4" />
+      <path d="M10.2 9.2l4.8 2.8-4.8 2.8z" fill="currentColor" />
+    </svg>
+  ),
   instagram: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <rect x="3.5" y="3.5" width="17" height="17" rx="5" />

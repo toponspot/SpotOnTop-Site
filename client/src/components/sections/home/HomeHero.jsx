@@ -50,8 +50,8 @@ function IntroVideo() {
         aria-label="Spot On Top intro video, with on-screen captions"
       />
       {!playing && (
-        <button type="button" onClick={play} className="absolute inset-0 flex items-center justify-center bg-black/25" aria-label="Play the intro video">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-navy shadow-card"><Play className="h-6 w-6 translate-x-0.5" aria-hidden="true" /></span>
+        <button type="button" onClick={play} className="absolute inset-0 flex items-center justify-center bg-black/5" aria-label="Play the intro video">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-on-brand shadow-card"><Play className="h-6 w-6 translate-x-0.5" aria-hidden="true" /></span>
         </button>
       )}
       {playing && (
@@ -69,7 +69,7 @@ function IntroVideo() {
 
 function Tile({ value, label }) {
   return (
-    <div className="rounded-lg border border-line bg-ink-800 px-3 py-3 text-center sm:px-4">
+    <div className="rounded-lg border border-line bg-section-a px-3 py-3 text-center sm:px-4">
       <p className="text-xl font-extrabold tabular tracking-[-0.02em] text-fg sm:text-2xl">{value ?? <Skeleton className="mx-auto h-[1em] w-14" />}</p>
       <p className="mt-0.5 text-[11px] text-fg-muted sm:text-xs">{label}</p>
     </div>
@@ -89,7 +89,7 @@ function Actions({ className }) {
 /** Block 1–2: headline, intro video and the live numbers (spec page 8). No price or payment word here. */
 export function HomeHero({ home }) {
   const today = home?.today;
-  const headline = String(fillText('F090') || 'Be Seen On Top.');
+  const headline = String(fillText('F090') || 'Be seen on top');
   const [first, ...rest] = headline.replace(/\.$/, '').split(' ');
   const second = rest.slice(1).join(' ');
   return (
@@ -97,12 +97,12 @@ export function HomeHero({ home }) {
       <Container>
         <div className="grid items-center gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-14 [&>*]:min-w-0">
           <div>
-            <p className="caps text-[11px] font-extrabold text-accent sm:text-xs">Interactive advertising marketplace</p>
+            <p className="caps text-[11px] font-extrabold text-accent sm:text-xs">Business media platform</p>
             <h1 id="hero-title" className="mt-3 text-[40px] font-extrabold leading-[0.98] tracking-[-0.045em] text-fg sm:mt-4 sm:text-[72px] lg:text-[96px]">
               {first} {rest[0]}
-              <br className="hidden sm:block" /> <span className="text-accent">{second || 'Top'}.</span>
+              <br className="hidden sm:block" /> <span className="text-accent">{second || 'top'}</span>
             </h1>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-fg-muted sm:mt-6 sm:text-lg lg:text-xl">
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-fg sm:mt-6 sm:text-lg lg:text-xl">
               Brands from many businesses, one audience. Every banner shows its own live views and clicks.
             </p>
             <Actions className="mt-8 hidden lg:flex" />

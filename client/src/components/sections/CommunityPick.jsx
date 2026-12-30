@@ -102,7 +102,7 @@ function VoteModal({ brand, demo, onClose, onVoted }) {
         <div className="space-y-4">
           <TextField id="vote-email" type="email" label="Your email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           <label className="flex items-start gap-3 text-[13px] text-fg-muted">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-[#FFC72C]" />
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-brand" />
             <span>I agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-accent underline">Privacy Policy</a> and the vote rules.</span>
           </label>
           <Button onClick={send} disabled={sendCode.isLoading} className="w-full">

@@ -115,7 +115,7 @@ function FeaturedContent({ slides, spots, spotOfTheWeek: legacySpot, comparison 
                 >
                   <span aria-hidden="true" className="block h-0.5 overflow-hidden bg-line">
                     <span
-                      className={cn('block h-full origin-left transition-transform duration-100 ease-linear', active ? 'bg-gold' : 'bg-line-strong')}
+                      className={cn('block h-full origin-left transition-transform duration-100 ease-linear', active ? 'bg-brand' : 'bg-line-strong')}
                       style={{ transform: `scaleX(${fill})` }}
                     />
                   </span>
@@ -144,7 +144,7 @@ function FeaturedContent({ slides, spots, spotOfTheWeek: legacySpot, comparison 
                   <p className="text-sm text-fg-muted">{spotOfTheWeek.meta}</p>
                 </div>
               </div>
-              <p className="mt-5 text-[15px] leading-relaxed text-fg-muted">{spotOfTheWeek.blurb}</p>
+              <p className="mt-5 text-[15px] leading-relaxed text-fg">{spotOfTheWeek.blurb}</p>
               <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-fg-muted">
                 <span>
                   <strong className="font-bold text-fg">{formatNumber(spotOfTheWeek.views)}</strong> profile views

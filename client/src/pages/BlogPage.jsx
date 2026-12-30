@@ -9,24 +9,29 @@ import { BLOG_POSTS, SHOW_EMPTY_SLOTS } from '../content/pageContent';
 import { fillText } from '../content/fill';
 import { cn } from '../utils/cn';
 import sharedAudienceImg from '../assets/images/blog/shared-audience.svg';
+import sharedAudienceDark from '../assets/images/blog/shared-audience-dark.svg';
 import bannerNumbersImg from '../assets/images/blog/banner-numbers.svg';
+import bannerNumbersDark from '../assets/images/blog/banner-numbers-dark.svg';
 import whyWeBuiltImg from '../assets/images/blog/why-we-built.svg';
+import whyWeBuiltDark from '../assets/images/blog/why-we-built-dark.svg';
 
 const PER_PAGE = 9;
 const CTA_TITLE = 'Want your brand on Spot On Top?';
 
-/** One illustration per post (1120×360, drawn so the wide crops on cards and the post page still read). */
+/** One illustration per post, in a light and a dark version (1120×360, drawn so the wide crops on cards and the post page still read). */
 const POST_IMAGES = {
-  'how-a-shared-audience-helps-small-brands': { src: sharedAudienceImg, alt: 'Different business audiences flowing towards one website with banner spots' },
-  'how-to-read-your-banner-numbers': { src: bannerNumbersImg, alt: 'A banner with its views, clicks and click rate shown beside it' },
-  'why-we-built-spot-on-top': { src: whyWeBuiltImg, alt: 'Many unseen banners; a spotlight falls on one banner with a report card beside it' },
+  'how-a-shared-audience-helps-small-brands': { src: sharedAudienceImg, dark: sharedAudienceDark, alt: 'Different business audiences flowing towards one website with banner spots' },
+  'how-to-read-your-banner-numbers': { src: bannerNumbersImg, dark: bannerNumbersDark, alt: 'A banner with its views, clicks and click rate shown beside it' },
+  'why-we-built-spot-on-top': { src: whyWeBuiltImg, dark: whyWeBuiltDark, alt: 'Many unseen banners; a spotlight falls on one banner with a report card beside it' },
 };
 
 /** Post image, or the wireframe's dashed box when a post has none yet. */
 function PostImage({ post, className, label, note, decorative = false }) {
   const img = POST_IMAGES[post.slug];
   if (!img) return <Placeholder label={label} note={note} compact={note === ''} className={className} />;
-  return <img src={img.src} alt={decorative ? '' : img.alt} width={1120} height={360} loading="lazy" decoding="async" className={cn('w-full rounded-lg border border-line object-cover', className)} />;
+  return ['light', 'dark'].map((theme) => (
+    <img key={theme} src={theme === 'dark' ? img.dark : img.src} alt={decorative ? '' : img.alt} width={1120} height={360} loading="lazy" decoding="async" className={cn(`on-${theme} w-full rounded-lg border border-line object-cover`, className)} />
+  ));
 }
 
 const formatPostDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -40,16 +45,17 @@ const excerptText = (body) => String(body).split(/\n\s*\n/).filter((p) => /[.!?]
 const Excerpt = ({ post, lines, className }) => {
   const body = fillText(post.fill);
   return body
-    ? <p className={cn('line-clamp-3 text-sm leading-relaxed text-fg-muted', className)}>{excerptText(body)}</p>
+    ? <p className={cn('line-clamp-3 text-sm leading-relaxed text-fg', className)}>{excerptText(body)}</p>
     : <TextLines count={lines} className={className} label="Post text coming soon" />;
 };
 
 /** Grid card (wireframe block 4): dashed 16:9 image, post title, two lines. */
 function PostCard({ post }) {
   return (
-    <Link to={`/blog/${post.slug}`} className="group flex flex-col rounded-lg border border-line bg-ink-800 p-4 transition-colors hover:border-gold/70">
+    <Link to={`/blog/${post.slug}`} className="group flex flex-col rounded-lg border border-line bg-ink-800 p-4 transition-colors hover:border-brand/70">
       <PostImage post={post} label="Image 16:9" note="" className="aspect-[4/1]" decorative />
-      <h3 className="mt-4 text-base font-extrabold leading-snug text-fg group-hover:text-accent">{post.title}</h3>
+      {post.category && <p className="mt-4 text-xs font-bold text-accent">{post.category}</p>}
+      <h3 className="mt-1.5 text-base font-extrabold leading-snug text-fg group-hover:text-accent">{post.title}</h3>
       <Excerpt post={post} lines={2} className="mt-3" />
     </Link>
   );
@@ -81,7 +87,7 @@ export function BlogPage() {
             </h2>
             <Excerpt post={featured} lines={3} className="mt-5" />
             <p className="mt-4 text-xs text-fg-subtle">
-              {featured.date ? <time dateTime={featured.date}>{formatPostDate(featured.date)}</time> : 'Date'} · {readMinutes(featured)} min read · {featured.category}
+              {featured.date ? <time dateTime={featured.date}>{formatPostDate(featured.date)}</time> : 'Date'} · {readMinutes(featured)} min read · <span className="font-bold text-accent">{featured.category}</span>
             </p>
           </div>
         </div>
@@ -92,7 +98,7 @@ export function BlogPage() {
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
           {['', ...chips].map((c) => (
             <button key={c || 'all'} type="button" onClick={() => { setFilter(c); setPage(1); }} aria-pressed={filter === c}
-              className={cn('h-9 rounded-full border px-4 text-sm font-semibold', filter === c ? 'border-gold bg-gradient-to-b from-gold-hover to-gold-deep text-navy' : 'border-line-strong bg-ink-800 text-fg-muted hover:text-fg')}>
+              className={cn('h-9 rounded-full border px-4 text-sm font-semibold', filter === c ? 'border-brand bg-brand text-on-brand' : 'border-line-strong bg-ink-800 text-fg-muted hover:text-fg')}>
               {c || 'All'}
             </button>
           ))}
@@ -112,7 +118,7 @@ export function BlogPage() {
             <div className="flex gap-2">
               {Array.from({ length: pages }, (_, i) => (
                 <button key={i} type="button" onClick={() => setPage(i + 1)} aria-current={page === i + 1 ? 'page' : undefined}
-                  className={cn('h-9 w-9 rounded border text-sm font-bold tabular', page === i + 1 ? 'border-gold text-accent' : 'border-line text-fg-muted hover:text-fg')}>{i + 1}</button>
+                  className={cn('h-9 w-9 rounded border text-sm font-bold tabular', page === i + 1 ? 'border-brand text-accent' : 'border-line text-fg-muted hover:text-fg')}>{i + 1}</button>
               ))}
             </div>
           )}
@@ -130,7 +136,7 @@ export function BlogPage() {
 export function BlogPostPage() {
   const { slug } = useParams();
   const post = BLOG_POSTS.find((p) => p.slug === slug);
-  usePageMeta(post?.title, post ? `${post.title} · Spot On Top blog` : undefined);
+  usePageMeta(post?.title, post ? `${post.title}. From the Spot On Top blog.` : undefined);
   if (!post) return <Navigate to="/blog" replace />;
   const body = fillText(post.fill);
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
@@ -143,10 +149,10 @@ export function BlogPostPage() {
               <PostImage post={post} label="Hero image" note="1200×630" className="aspect-[16/5]" />
               <h1 className="mt-6 text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em] text-fg sm:text-[38px]">{post.title}</h1>
               {post.date && post.author
-                ? <p className="mt-2 text-sm text-fg-subtle"><time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.author} · {readMinutes(post)} min read</p>
+                ? <p className="mt-2 text-sm text-fg-subtle"><time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.author}, Founder · {readMinutes(post)} min read</p>
                 : SHOW_EMPTY_SLOTS && <p className="mt-2 text-sm text-fg-subtle">Date <span className="text-accent">[FILL]</span> · Author <span className="text-accent">[FILL]</span></p>}
               {body ? (
-                <div className="mt-6 text-[17px] leading-relaxed text-fg-muted">
+                <div className="mt-6 text-[17px] leading-relaxed text-fg">
                   {/* Paragraphs are split by a blank line; a short line with no full stop is a section heading. */}
                   {String(body).split(/\n\s*\n/).map((para, i) => (
                     /[.!?]$/.test(para.trim())
@@ -169,8 +175,8 @@ export function BlogPostPage() {
                   <Avatar initials={post.author.split(' ').map((w) => w[0]).join('').slice(0, 2)} tone="gold" />
                   <div className="min-w-0">
                     <p className="caps text-[11px] font-extrabold text-accent">Written by</p>
-                    <p className="mt-1 font-extrabold text-fg">{post.author}</p>
-                    <p className="text-sm text-fg-muted">Founder, Spot On Top</p>
+                    <p className="mt-1 font-extrabold text-fg">{post.author}, Founder</p>
+                    <p className="text-sm text-fg-muted">Spot On Top</p>
                   </div>
                 </div>
               ) : <Placeholder id="F071" label="Author box" note="photo · name · 1 line" className="min-h-[120px]" />}
@@ -178,7 +184,7 @@ export function BlogPostPage() {
                 <p className="caps text-[11px] font-extrabold text-accent">Related posts</p>
                 <ul className="mt-3 grid gap-3">
                   {related.map((p) => (
-                    <li key={p.slug}><Link to={`/blog/${p.slug}`} className="block rounded-md border border-line bg-ink-900 px-4 py-3 font-bold text-fg hover:border-gold/70 hover:text-accent">{p.title}</Link></li>
+                    <li key={p.slug}><Link to={`/blog/${p.slug}`} className="block rounded-md border border-line bg-ink-900 px-4 py-3 font-bold text-fg hover:border-brand/70 hover:text-accent">{p.title}</Link></li>
                   ))}
                 </ul>
               </div>

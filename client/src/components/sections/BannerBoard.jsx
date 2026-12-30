@@ -24,7 +24,7 @@ function CapacityBars({ slot }) {
     <span className="flex items-center gap-2 text-xs text-fg-muted">
       <span className="flex gap-1" aria-hidden="true">
         {Array.from({ length: slot.places }, (_, index) => (
-          <span key={index} className={cn('h-1 w-6 ', index < slot.taken ? 'bg-line-strong' : 'bg-gold')} />
+          <span key={index} className={cn('h-1 w-6 ', index < slot.taken ? 'bg-line-strong' : 'bg-brand')} />
         ))}
       </span>
       {slot.founding && slot.places > 1
@@ -47,7 +47,7 @@ function SlotTile({ slot, selected, inspected, previewName, onInspect, onSelect,
       onClick={() => onSelect(slot.id)}
       className={cn(
         'group relative flex w-full flex-col justify-between gap-4 border bg-ink-900 p-4 text-left transition-[border-color,box-shadow,background-color] duration-150 sm:p-5',
-        selected ? 'border-gold shadow-glow' : inspected ? 'border-line-strong bg-ink-750/60' : 'border-line hover:border-line-strong',
+        selected ? 'border-brand shadow-glow' : inspected ? 'border-line-strong bg-ink-750/60' : 'border-line hover:border-line-strong',
         className,
       )}
     >
@@ -61,7 +61,7 @@ function SlotTile({ slot, selected, inspected, previewName, onInspect, onSelect,
         </Badge>
       </span>
       {selected && previewName && (
-        <span className="flex animate-rise-in items-center gap-2 self-start rounded-md bg-gold/10 px-2.5 py-1 text-xs font-semibold text-accent">
+        <span className="flex animate-rise-in items-center gap-2 self-start rounded-md bg-brand/10 px-2.5 py-1 text-xs font-semibold text-accent">
           <span className="rounded bg-black/20 px-1.5 py-0.5 text-[11px] uppercase tracking-wider text-fg-muted">Sponsored</span>
           {previewName}
         </span>
@@ -94,7 +94,7 @@ function Inspector({ slot, mode, previewName, onPreviewChange, onBuild }) {
         </Badge>
       </div>
       <h3 className="mt-5 text-2xl font-extrabold tracking-[-0.02em] text-fg sm:text-[28px]">{slot.name}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-fg-muted">{slot.detail}</p>
+      <p className="mt-2 text-sm leading-relaxed text-fg">{slot.detail}</p>
 
       <p className="mt-6 font-sans text-[40px] font-extrabold leading-none tabular-nums text-accent sm:text-5xl">
         {formatPrice(animatedRate)}
@@ -113,7 +113,7 @@ function Inspector({ slot, mode, previewName, onPreviewChange, onBuild }) {
         </div>
         <span className="mt-3 block h-1.5 overflow-hidden bg-line" aria-hidden="true">
           <span
-            className={cn('block h-full transition-[width] duration-500', booked ? 'bg-iris' : 'bg-gold')}
+            className={cn('block h-full transition-[width] duration-500', booked ? 'bg-iris' : 'bg-brand')}
             style={{ width: `${Math.max(6, (slot.taken / slot.places) * 100)}%` }}
           />
         </span>

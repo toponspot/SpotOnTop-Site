@@ -43,7 +43,7 @@ function CatalogSelect({ id, label, value, onChange, error, optional, exclude })
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={Boolean(error) || undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={cn(inputClasses, 'h-12 cursor-pointer appearance-none bg-ink-900 pr-10', !value && 'text-fg-subtle', error && 'border-coral')}
+        className={cn(inputClasses, 'h-12 cursor-pointer appearance-none bg-field pr-10', !value && 'text-fg-subtle', error && 'border-coral')}
       >
         <option value="">{optional ? 'None' : 'Choose a catalog'}</option>
         {catalogGroups().map((group) => (
@@ -154,7 +154,7 @@ export function BookSpotModal({ open, onClose, prefill }) {
             <div className="sm:col-span-2">
               <label htmlFor="bk-file" className="caps mb-2 block text-[11px] font-extrabold text-fg-muted">Banner image (optional now)</label>
               <input id="bk-file" type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => onFile(e.target.files?.[0])}
-                className={cn(inputClasses, 'bg-ink-900 py-3 file:mr-3 file:rounded-md file:border-0 file:bg-ink-750 file:px-3 file:py-1 file:text-fg')} aria-describedby="bk-file-hint" />
+                className={cn(inputClasses, 'bg-field py-3 file:mr-3 file:rounded-md file:border-0 file:bg-ink-750 file:px-3 file:py-1 file:text-fg')} aria-describedby="bk-file-hint" />
               <p id="bk-file-hint" className={cn('mt-1.5 text-xs', errors.banner_image ? 'font-semibold text-coral-ink' : 'text-fg-subtle')}>
                 {errors.banner_image || 'PNG, JPG or WebP, up to 1.2 MB. Recommended 1200 × 628 px. You can also send it later.'}
               </p>
@@ -166,7 +166,7 @@ export function BookSpotModal({ open, onClose, prefill }) {
           <TextField id="bk-phone" label="Phone (optional)" type="tel" autoComplete="tel" maxLength={30} className="sm:col-span-2" {...input('phone')} />
           <div className="sm:col-span-2">
             <label className="flex items-start gap-3 text-sm text-fg-muted">
-              <input type="checkbox" checked={form.consent} onChange={(e) => set('consent')(e.target.checked)} className="mt-1 h-4 w-4 accent-[#FFC72C]" aria-describedby={errors.consent ? 'bk-consent-error' : undefined} />
+              <input type="checkbox" checked={form.consent} onChange={(e) => set('consent')(e.target.checked)} className="mt-1 h-4 w-4 accent-brand" aria-describedby={errors.consent ? 'bk-consent-error' : undefined} />
               <span>I agree to the <Link to="/terms" className="text-accent underline underline-offset-2" onClick={onClose}>Terms</Link> and the{' '}
                 <Link to="/privacy" className="text-accent underline underline-offset-2" onClick={onClose}>Privacy Policy</Link>.</span>
             </label>

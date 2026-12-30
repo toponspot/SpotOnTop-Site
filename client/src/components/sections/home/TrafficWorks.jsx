@@ -11,7 +11,7 @@ import { TrafficChart } from './TrafficChart';
 
 const RANGES = [{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }];
 const SOURCE_LABEL = Object.fromEntries([...HOME_SOURCE_SPLIT.map((s) => [s.name, s.label]), ['linkedin', 'LinkedIn'], ['other', 'Other']]);
-const SOURCE_BAR = { google: 'bg-gold', meta: 'bg-iris', instagram: 'bg-[#E1306C]', direct: 'bg-fg-subtle', linkedin: 'bg-[#0A66C2]', other: 'bg-ink-750' };
+const SOURCE_BAR = { google: 'bg-iris', meta: 'bg-brand', instagram: 'bg-sun', direct: 'bg-direct', linkedin: 'bg-fg-muted', other: 'bg-line-strong' };
 
 /** The globe keeps its existing animation; cities come from the demo split (the live data has no city detail). */
 const GLOBE_CITIES = ['india', 'usa'].flatMap((market) =>
@@ -42,7 +42,7 @@ export function TrafficWorks({ home, range, onRange }) {
             ))}
           </ul>
           <ArrowDown className="ml-4 mt-2 h-4 w-4 text-accent sm:mt-3 sm:h-5 sm:w-5" aria-hidden="true" />
-          <p className="mt-2 inline-block rounded-lg border border-line bg-ink-800 px-4 py-2.5 text-base font-extrabold text-fg sm:mt-3 sm:px-5 sm:py-3 sm:text-lg">SpotOnTop.com → all banners</p>
+          <p className="mt-2 inline-block rounded-lg border border-line bg-ink-800 px-4 py-2.5 text-base font-extrabold text-fg sm:mt-3 sm:px-5 sm:py-3 sm:text-lg">spotontop.com → all banners</p>
 
           {sources.length > 0 && (
             <div className="mt-5 sm:mt-6">
@@ -65,7 +65,7 @@ export function TrafficWorks({ home, range, onRange }) {
                       {c && <img src={catalogIcon(c)} alt="" className="h-5 w-5 rounded" loading="lazy" />}
                       {c ? c.name : 'General'}
                     </span>
-                    <span className="h-2.5 overflow-hidden rounded-full bg-ink-750"><span className="block h-full rounded-full bg-gold-bar" style={{ width: `${i.pct}%` }} /></span>
+                    <span className="h-2.5 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-brand" style={{ width: `${i.pct}%` }} /></span>
                     <span className="w-10 text-right font-bold text-fg tabular">{i.pct}%</span>
                   </li>
                 );

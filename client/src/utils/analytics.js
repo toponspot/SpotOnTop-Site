@@ -96,6 +96,16 @@ if (typeof window !== 'undefined') {
 /** Only real banners (numeric ids from the backend) are counted; demo cards are not. */
 const realBanner = (id) => Number.isInteger(+id) && +id > 0;
 
+/**
+ * A click on a "Coming soon" card or on "See what is coming". Same consent rule as everything else here. Goes to our own
+ * server and, when Google Tag Manager is set up, to the data layer as event "feature_click" with the feature's name.
+ */
+export function trackFeature(name) {
+  if (!consentGiven()) return;
+  if (window.dataLayer) window.dataLayer.push({ event: 'feature_click', feature: name });
+  push({ type: 'feature_click', view_id: name });
+}
+
 export const trackVisit = () => push({ type: 'visit' });
 export const trackImpression = (bannerId) => realBanner(bannerId) && push({ type: 'impression', banner_id: +bannerId, view_id: pageView });
 export const trackClick = (bannerId) => realBanner(bannerId) && push({ type: 'click', banner_id: +bannerId });

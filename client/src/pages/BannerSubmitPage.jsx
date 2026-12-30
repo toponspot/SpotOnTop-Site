@@ -120,7 +120,7 @@ export function BannerSubmitPage() {
   const set = (key) => (event) => setV((cur) => ({ ...cur, [key]: event.target.type === 'checkbox' ? event.target.checked : event.target.value }));
 
   useEffect(() => {
-    document.title = `${editing ? 'Edit your banner' : 'Place your banner'} · Spot On Top`;
+    document.title = `${editing ? 'Edit your banner' : 'Place your banner'} | Spot On Top`;
     window.scrollTo(0, 0);
   }, [editing]);
 

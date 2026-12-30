@@ -1,12 +1,46 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Spot On Top is a premium billboard-style ad marketplace for brands that want the attention of founders, CEOs and serious buyers in India and the USA." />
-    <meta name="theme-color" content="#1F1F1E" />
+    <title>Spot On Top | Be seen on top</title>
+    <meta name="description" content="Spot On Top is a business media platform where brands, local shopkeepers and creators get seen in one place, across India and the USA. Every banner shows its own views and clicks. Coupons, creator collaborations and business news are coming soon. spotontop.com" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Spot On Top — Be seen on top</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Spot On Top" />
+    <meta property="og:title" content="Spot On Top | Be seen on top" />
+    <meta property="og:description" content="Spot On Top is a business media platform where brands, local shopkeepers and creators get seen in one place, across India and the USA. Every banner shows its own views and clicks. Coupons, creator collaborations and business news are coming soon. spotontop.com" />
+    <meta property="og:image" content="https://spotontop.com/share-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Spot On Top. Be seen on top." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Spot On Top | Be seen on top" />
+    <meta name="twitter:description" content="Spot On Top is a business media platform where brands, local shopkeepers and creators get seen in one place, across India and the USA. Every banner shows its own views and clicks. Coupons, creator collaborations and business news are coming soon. spotontop.com" />
+    <meta name="twitter:image" content="https://spotontop.com/share-image.png" />
+    <script>
+      // Sets the theme before the first paint. A first visit is always light, whatever the phone setting is; the visitor's
+      // own choice is remembered after that. The old site saved "dark" for everyone without asking, so that saved value
+      // is dropped once ("sot:look") and the new look opens in light.
+      (function () {
+        var root = document.documentElement, theme = 'light';
+        try {
+          if (localStorage.getItem('sot:look') !== '2026') {
+            localStorage.removeItem('sot:theme');
+            localStorage.setItem('sot:look', '2026');
+          }
+          if (JSON.parse(localStorage.getItem('sot:theme')) === 'dark') theme = 'dark';
+        } catch (e) {}
+        root.className = theme;
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#14151A');
+      })();
+    </script>
     <link rel="stylesheet" href="/splash.css" />
   </head>
   <body>

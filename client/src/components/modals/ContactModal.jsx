@@ -71,7 +71,7 @@ export function ContactModal({ contact, onClose }) {
               </div>
             )}
           </dl>
-          {contact.pitch && <p className="text-sm leading-relaxed text-fg-muted">{contact.pitch}</p>}
+          {contact.pitch && <p className="text-sm leading-relaxed text-fg">{contact.pitch}</p>}
           <p className="flex items-start gap-2 text-xs text-fg-subtle">
             <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-mint-ink" aria-hidden="true" />
             {usesDemoData('brands') ? 'Verified demo brand. These are placeholder details and nothing is sent.' : 'Verified brand. Contact details are kept current by the brand.'}

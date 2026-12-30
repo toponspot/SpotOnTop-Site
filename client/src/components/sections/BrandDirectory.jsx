@@ -28,7 +28,7 @@ const RATE_CEILING = 0.1;
 /** A brand that submitted a banner and went Live. Marked Sponsored. */
 function LiveBrandCard({ banner }) {
   return (
-    <article className="flex flex-col rounded-lg border border-gold/60 bg-ink-800 p-5">
+    <article className="flex flex-col rounded-lg border border-brand/60 bg-ink-800 p-5">
       <p className="caps text-[11px] font-extrabold text-accent">Sponsored</p>
       <div className="mt-4 flex items-center gap-3">
         {banner.logo ? (
@@ -38,7 +38,7 @@ function LiveBrandCard({ banner }) {
         )}
         <h3 className="text-lg font-extrabold text-fg">{banner.brandName}</h3>
       </div>
-      <p className="mt-4 flex-1 text-sm leading-relaxed text-fg-muted">{banner.pitch}</p>
+      <p className="mt-4 flex-1 text-sm leading-relaxed text-fg">{banner.pitch}</p>
       {banner.website && (
         <a href={banner.website} target="_blank" rel="noopener noreferrer sponsored" className="mt-5 text-sm font-bold text-accent underline underline-offset-4">
           Visit website →
@@ -63,7 +63,7 @@ function BrandCard({ brand }) {
         </span>
       </div>
       <h3 className="mt-4 font-display text-lg font-extrabold text-fg">{brand.name}</h3>
-      <p className="mt-2 min-h-[3rem] text-sm leading-relaxed text-fg-muted">{brand.pitch}</p>
+      <p className="mt-2 min-h-[3rem] text-sm leading-relaxed text-fg">{brand.pitch}</p>
 
       <dl className="mt-5 grid grid-cols-3 gap-2">
         {[
@@ -79,7 +79,7 @@ function BrandCard({ brand }) {
       </dl>
       <span className="mt-3 block h-[5px] overflow-hidden rounded-full bg-ink-950" aria-hidden="true">
         <span
-          className="block h-full rounded-full bg-gradient-to-r from-[#F2B100] to-[#FFD24D]"
+          className="block h-full rounded-full bg-brand"
           style={{ width: `${Math.min(100, (rate / RATE_CEILING) * 100)}%` }}
         />
       </span>

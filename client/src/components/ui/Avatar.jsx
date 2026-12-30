@@ -1,16 +1,16 @@
 import { cn } from '../../utils/cn';
 
 /*
-  One sample colour per brand, softened: yellow, lavender, coral, teal. Initials in dark text.
+  One sample colour per brand, from the site palette (red, navy, light red, green).
   The `tone` keys are what the brand data uses; only the colours behind them changed.
 */
 export const AVATAR_TONES = {
-  gold: 'bg-[#FFC72C] text-[#262624]',
-  iris: 'bg-[#9A94E8] text-[#262624]',
-  coral: 'bg-[#F0647A] text-[#262624]',
-  mint: 'bg-[#3CCFA8] text-[#262624]',
+  gold: 'bg-brand text-on-brand',
+  iris: 'bg-iris text-ink-950',
+  coral: 'bg-brand/15 text-accent',
+  mint: 'bg-mint/15 text-mint-ink',
   slate: 'bg-ink-750 text-fg',
-  forest: 'bg-[#FFC72C] text-[#262624]',
+  forest: 'bg-brand text-on-brand',
 };
 
 const SIZES = {

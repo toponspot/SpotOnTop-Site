@@ -97,16 +97,16 @@ export function JoinWaitlist() {
   };
 
   return (
-    <section id="join" aria-labelledby="join-title" className="bg-gradient-to-br from-gold-hover to-gold-deep py-20 text-navy sm:py-24">
+    <section id="join" aria-labelledby="join-title" className="bg-brand py-20 text-on-brand sm:py-24">
       <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,660px)]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy/80 sm:text-[13px]">Join Spot On Top</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-on-brand/80 sm:text-[13px]">Join Spot On Top</p>
           <h2 id="join-title" className="mt-4 text-[40px] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-[56px] lg:text-[64px]">
             Make your next
             <br />
             move visible.
           </h2>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-navy/85 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-on-brand/85 sm:text-lg">
             Join the demo waitlist as a brand, creator or advertising partner and explore what the marketplace could become.
           </p>
           <ul className="mt-8 space-y-4">
@@ -124,7 +124,7 @@ export function JoinWaitlist() {
             <div className="flex min-h-[360px] animate-scale-in flex-col items-center justify-center text-center" role="status">
               <CheckCircle2 className="h-12 w-12 text-mint-ink" aria-hidden="true" />
               <h3 className="mt-5 text-2xl font-extrabold">You are on the list, {submitted.firstName}</h3>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-fg-muted">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-fg">
                 Your reference is <b className="text-fg">{submitted.ref}</b>. We sent a confirmation to <b className="text-fg">{submitted.email}</b>. Check spam if you do not see it.
               </p>
               <ol className="mt-5 list-decimal space-y-1 pl-5 text-left text-sm text-fg-muted">
@@ -201,7 +201,7 @@ export function JoinWaitlist() {
                     setConsent(event.target.checked);
                     if (event.target.checked) setConsentError('');
                   }}
-                  className="mt-1 h-4 w-4 shrink-0 accent-[#FFC72C]"
+                  className="mt-1 h-4 w-4 shrink-0 accent-brand"
                 />
                 <span>
                   I agree to the <Link to="/privacy" target="_blank" className="text-accent underline">Privacy Policy</Link>.

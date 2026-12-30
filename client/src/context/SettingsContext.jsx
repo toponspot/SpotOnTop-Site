@@ -14,7 +14,7 @@ const isCurrency = (value) => value === 'INR' || value === 'USD';
  * Prices are stored per currency ({ INR, USD }), so the switch never converts.
  */
 export function SettingsProvider({ children }) {
-  const [theme, setTheme] = usePersistentState('sot:theme', 'dark', isTheme);
+  const [theme, setTheme] = usePersistentState('sot:theme', 'light', isTheme);
   const [currency, setCurrency] = usePersistentState('sot:currency', 'INR', isCurrency);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function SettingsProvider({ children }) {
     root.classList.toggle('light', theme === 'light');
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#1F1F1E' : '#F5F4EE');
+      ?.setAttribute('content', theme === 'dark' ? '#14151A' : '#FFFFFF');
   }, [theme]);
 
   const toggleTheme = useCallback(

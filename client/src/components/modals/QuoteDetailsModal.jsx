@@ -61,7 +61,7 @@ export function QuoteDetailsModal({ open, onClose, breakdown, brandName, onSubmi
           <b className="text-fg">{breakdown.slot.name}</b> · {breakdown.duration.label} · {breakdown.audience.label}
           <br />
           {brandName && <>Brand: <b className="text-fg">{brandName}</b> · </>}
-          Estimate: <b className="text-accent">{total}</b> {breakdown.taxesAsApplicable ? '(taxes as applicable)' : '(incl. GST)'}
+          Estimate: <b className="text-fg">{total}</b> {breakdown.taxesAsApplicable ? '(taxes as applicable)' : '(incl. GST)'}
           <span className="sr-only">{quoteLines(breakdown).length} lines</span>
         </div>
         <div className="mt-5 space-y-4">
@@ -73,7 +73,7 @@ export function QuoteDetailsModal({ open, onClose, breakdown, brandName, onSubmi
           <input type="text" name="website" value={values.website} onChange={change('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 opacity-0" />
         </div>
         <label className="mt-5 flex items-start gap-3 text-[13px] leading-relaxed text-fg-muted">
-          <input type="checkbox" checked={values.consent} onChange={change('consent')} className="mt-1 h-4 w-4 shrink-0 accent-[#FFC72C]" />
+          <input type="checkbox" checked={values.consent} onChange={change('consent')} className="mt-1 h-4 w-4 shrink-0 accent-brand" />
           <span>
             I agree that {SITE.company} may store my details to reply to this request, as described in the{' '}
             <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-accent underline">Privacy Policy</a> and{' '}

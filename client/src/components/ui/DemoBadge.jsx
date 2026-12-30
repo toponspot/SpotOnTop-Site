@@ -8,7 +8,7 @@ import { Badge } from './Badge';
 export function DemoBadge({ data, className, large = false }) {
     if (data?.mode !== 'demo') return null;
     return (
-        <Badge tone="pending" size={large ? 'md' : 'sm'} className={`normal-case tracking-normal ${large ? '!text-[13px]' : ''} ${className ?? ''}`}>
+        <Badge tone="neutral" size={large ? 'md' : 'sm'} className={`normal-case tracking-normal !text-fg ${large ? '!text-[13px]' : ''} ${className ?? ''}`}>
             {data.badge || 'Sample data · demo'}
         </Badge>
     );

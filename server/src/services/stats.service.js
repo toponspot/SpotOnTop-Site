@@ -9,7 +9,8 @@ const Catalog = require('../models/catalog.model');
 const Settings = require('../models/settings.model');
 const { istDay, addDays } = require('../utils/ist');
 
-const TYPES = ['visit', 'impression', 'click', 'contact_click'];
+// feature_click = a click on a "Coming soon" card; view_id holds the feature's name. Stored only, never part of the public totals.
+const TYPES = ['visit', 'impression', 'click', 'contact_click', 'feature_click'];
 const SOURCES = ['google', 'meta', 'instagram', 'linkedin', 'direct', 'other'];
 const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|curl|wget|python|axios|node-fetch|go-http|java\/|phantom|selenium|puppeteer|playwright/i;
 const ID_RE = /^[A-Za-z0-9_-]{6,40}$/;
@@ -68,7 +69,7 @@ function track(req, body) {
   let stored = 0;
   for (const e of list) {
     const type = TYPES.includes(e && e.type) ? e.type : null; if (!type) continue;
-    const banner = type === 'visit' ? null : (Number.isInteger(+e.banner_id) && +e.banner_id > 0 ? +e.banner_id : null);
+    const banner = type === 'visit' || type === 'feature_click' ? null : (Number.isInteger(+e.banner_id) && +e.banner_id > 0 ? +e.banner_id : null);
     const view = String(e.view_id || '').slice(0, 40);
     if (type === 'visit' && Stats.hasVisit(session, day)) continue;
     if (type === 'impression' && (!banner || !view || Stats.hasImpression(session, banner, view))) continue;

@@ -3,6 +3,7 @@ import { Countdown } from '../components/sections/Countdown';
 import { FinalCta } from '../components/sections/home/FinalCta';
 import { Block, Card, PageHero, TextLines, usePageMeta } from '../components/page/PageParts';
 import { Badge } from '../components/ui/Badge';
+import { Button } from '../components/ui/Button';
 import { Placeholder } from '../components/ui/Fill';
 import { useUI } from '../context/UIContext';
 import { useApiQuery } from '../hooks/useApiQuery';
@@ -21,7 +22,7 @@ import customerImg from '../assets/images/about-customer.png';
 function Slot({ id, label, note, className, children }) {
   const value = fillText(id);
   if (!value) return <Placeholder id={id} label={label} note={note} className={className} />;
-  return children ? children(value) : <Card className={className}><p className="font-extrabold text-fg">{label}</p><p className="mt-2 text-sm leading-relaxed text-fg-muted">{value}</p></Card>;
+  return children ? children(value) : <Card className={className}><p className="font-extrabold text-fg">{label}</p><p className="mt-2 text-sm leading-relaxed text-fg">{value}</p></Card>;
 }
 
 const daysSince = (iso) => {
@@ -29,7 +30,7 @@ const daysSince = (iso) => {
   return Number.isFinite(start) ? Math.max(1, Math.floor((Date.now() - start) / 86400000) + 1) : null;
 };
 
-const SOON = <Badge tone="gold" size="sm">Coming soon</Badge>;
+const SOON = <Badge tone="soon" size="sm">Coming soon</Badge>;
 
 /** Final copy from the update pack: do not reword. The third value marks what is not built yet. */
 const PROBLEMS = [
@@ -44,13 +45,13 @@ function Audience({ img, title, tag, points, children }) {
   return (
     <Card className="flex flex-col">
       <div className="flex items-center gap-3 sm:gap-4">
-        {/* The supplied picture is a circle on a square: scaled so only the circle shows. */}
-        <span className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-line-strong sm:h-20 sm:w-20"><img src={img} alt="" width={600} height={600} className="h-full w-full scale-[1.31]" /></span>
+        {/* The character has a see-through background and sits on a light red circle. */}
+        <span className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-brand/10 sm:h-20 sm:w-20"><img src={img} alt="" width={600} height={600} className="h-full w-full scale-[1.31]" /></span>
         <h3 className="text-xl font-extrabold text-fg">{title}</h3>
         <Badge tone="neutral" size="sm">{tag}</Badge>
       </div>
       <ul className="mb-6 mt-5 space-y-2 text-fg">
-        {points.map((p) => <li key={p} className="flex items-center gap-3"><span className="h-2 w-2 shrink-0 rounded-full bg-gold" aria-hidden="true" />{p}</li>)}
+        {points.map((p) => <li key={p} className="flex items-center gap-3"><span className="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true" />{p}</li>)}
       </ul>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 font-extrabold">{children}</div>
     </Card>
@@ -96,7 +97,7 @@ export function AboutPage() {
                 <h3 className="text-lg font-extrabold text-fg">{title}</h3>
                 {soon && SOON}
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-fg-muted">{text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-fg">{text}</p>
             </Card>
           ))}
         </div>
@@ -112,11 +113,11 @@ export function AboutPage() {
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <Audience img={customerImg} title="For Customers" tag="B2C" points={['Discover offers', 'Find brands', 'Use coupons', 'Save money']}>
             {/* Offers are not live yet: shown, but not a link. */}
-            <span className="inline-flex items-center gap-1 text-mint-ink">Explore Offers <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+            <span className="caps inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 text-xs text-on-brand">Explore Offers <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
             {SOON}
           </Audience>
           <Audience img={businessImg} title="For Businesses" tag="B2B" points={['List your brand', 'Promote products', 'Get visibility', 'Reach more customers']}>
-            <button type="button" onClick={() => openBooking()} className="inline-flex items-center gap-1 text-iris-ink hover:underline">Register Your Brand <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+            <Button variant="outline" size="sm" className="!h-11" onClick={() => openBooking()}>Register Your Brand <ArrowRight className="h-4 w-4" aria-hidden="true" /></Button>
           </Audience>
         </div>
       </Block>
@@ -139,19 +140,19 @@ export function AboutPage() {
       </Block> */}
 
       {/* 5 · How Spot On Top works: Step 1, Step 2, Step 3 */}
-      <Block kicker="How Spot On Top works" tone="b">
+      <Block kicker="How Spot On Top works" tone="a">
         <ol className="grid gap-4 md:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <li key={i} className="rounded-lg border border-line bg-ink-800 p-5 sm:p-6">
               <p className="text-xl font-extrabold text-fg">{steps[i]?.title || `Step ${i + 1}`}</p>
-              {steps[i]?.text && <p className="mt-3 text-sm leading-relaxed text-fg-muted">{steps[i].text}</p>}
+              {steps[i]?.text && <p className="mt-3 text-sm leading-relaxed text-fg">{steps[i].text}</p>}
             </li>
           ))}
         </ol>
       </Block>
 
       {/* 6 · What we believe */}
-      <Block kicker="What we believe" tone="a">
+      <Block kicker="What we believe" tone="b">
         <div className="grid gap-4 md:grid-cols-3">
           {['F024', 'F025', 'F026'].map((id, i) => (
             <Slot key={id} id={id} label={`Belief ${i + 1}`} note="1 line [FILL]">
@@ -162,7 +163,7 @@ export function AboutPage() {
       </Block>
 
       {/* 7 · Since launch (real numbers after go-live) */}
-      <Block kicker="Since launch (real numbers after go-live)" tone="b">
+      <Block kicker="Since launch (real numbers after go-live)" tone="a">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {counters.map(([label, v]) => (
             <Card key={label} className="!py-5 text-center">

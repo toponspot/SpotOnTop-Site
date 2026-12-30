@@ -5,11 +5,11 @@ import { Fill } from '../ui/Fill';
 import { fillText } from '../../content/fill';
 import { SHOW_EMPTY_SLOTS } from '../../content/pageContent';
 
-/** Sets the browser title (and the meta description when given) while a page is open. */
+/** Sets the browser title ("<Page> | Spot On Top") and the meta description when given, while a page is open. */
 export function usePageMeta(title, description) {
   useEffect(() => {
     const before = document.title;
-    document.title = title ? `${title} · Spot On Top` : before;
+    document.title = title ? `${title} | Spot On Top` : before;
     const meta = document.querySelector('meta[name="description"]');
     const oldDesc = meta?.getAttribute('content');
     if (meta && description) meta.setAttribute('content', description);
@@ -66,7 +66,7 @@ export function Steps({ steps }) {
         <li key={s.title} className="rounded-lg border border-line bg-ink-800 p-5">
           <p className="text-lg font-extrabold text-accent tabular">{String(i + 1).padStart(2, '0')}</p>
           <p className="mt-1 text-lg font-extrabold text-fg">{s.title}</p>
-          {s.text && <p className="mt-2 text-sm leading-relaxed text-fg-muted">{s.text}</p>}
+          {s.text && <p className="mt-2 text-sm leading-relaxed text-fg">{s.text}</p>}
         </li>
       ))}
     </ol>
@@ -92,7 +92,7 @@ export function PendingFaq({ count = 3, note }) {
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="flex items-center justify-between gap-3 border-b border-line py-4 font-bold text-fg">
           <span>Question <span className="text-accent">[FILL]</span></span>
-          <span aria-hidden="true" className="text-accent">+</span>
+          <span aria-hidden="true" className="text-fg">+</span>
         </div>
       ))}
       {note && <p className="mt-3 text-xs text-fg-subtle">{note}</p>}
@@ -108,9 +108,9 @@ export function FaqList({ items, idPrefix }) {
         <details key={item.q} className="group border-b border-line" id={`${idPrefix}-${i}`}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 font-bold text-fg">
             {item.q}
-            <span aria-hidden="true" className="text-accent transition-transform group-open:rotate-45">+</span>
+            <span aria-hidden="true" className="text-fg transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p className="pb-4 text-[15px] leading-relaxed text-fg-muted">{item.a}</p>
+          <p className="pb-4 text-[15px] leading-relaxed text-fg">{item.a}</p>
         </details>
       ))}
     </div>

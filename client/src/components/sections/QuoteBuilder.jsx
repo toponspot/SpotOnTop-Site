@@ -42,10 +42,10 @@ function ChoiceIndicator({ checked }) {
       aria-hidden="true"
       className={cn(
         'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors',
-        checked ? 'border-gold bg-gold' : 'border-line-strong',
+        checked ? 'border-brand bg-brand' : 'border-line-strong',
       )}
     >
-      {checked && <Check className="h-3 w-3 text-navy" strokeWidth={3.5} />}
+      {checked && <Check className="h-3 w-3 text-on-brand" strokeWidth={3.5} />}
     </span>
   );
 }
@@ -59,7 +59,7 @@ function ChoiceCard({ role = 'radio', checked, onClick, className, children }) {
       onClick={onClick}
       className={cn(
         'flex w-full items-center gap-3 rounded-lg border px-3.5 py-3 text-left transition-colors',
-        checked ? 'border-gold bg-gold/[0.07]' : 'border-line bg-ink-900 hover:border-line-strong',
+        checked ? 'border-brand bg-brand/[0.07]' : 'border-line bg-field hover:border-line-strong',
         className,
       )}
     >
@@ -214,20 +214,20 @@ function QuoteBuilderContent() {
         <aside
           aria-labelledby="estimate-title"
           className={cn(
-            'rounded-lg border bg-ink-950 p-5 shadow-card transition-[box-shadow,border-color] duration-500 sm:p-6 xl:sticky xl:top-28',
-            flash ? 'border-gold shadow-glow' : 'border-line',
+            'rounded-lg border bg-ink-800 p-5 shadow-card transition-[box-shadow,border-color] duration-500 sm:p-6 xl:sticky xl:top-28',
+            flash ? 'border-brand shadow-glow' : 'border-line',
           )}
         >
           <Kicker as="h3" className="text-[11px]">
             <span id="estimate-title">Your estimate</span>
           </Kicker>
 
-          <div className="mt-5 rounded-xl bg-ink-750 p-5">
+          <div className="mt-5 rounded-xl border border-line bg-ink-900 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="bg-ink-850 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-fg-muted">
                 Sponsored preview
               </span>
-              <span className="rounded-md bg-gold px-2.5 py-1 text-[11px] font-bold text-navy">{slot.name}</span>
+              <span className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-bold text-on-brand">{slot.name}</span>
             </div>
             <p className="mt-4 break-words font-sans text-[28px] font-extrabold leading-tight text-fg sm:text-[32px]">
               {quote.brandName.trim() || 'Your brand'}
@@ -237,26 +237,26 @@ function QuoteBuilderContent() {
 
           <div className="mt-6 border-t border-line pt-5">
             <p className="text-sm text-fg-muted">Estimated total</p>
-            <p className="mt-1 font-sans text-[40px] font-extrabold leading-tight tabular-nums tracking-tight text-accent sm:text-[48px]" aria-live="polite">
+            <p className="mt-1 font-sans text-[40px] font-extrabold leading-tight tabular-nums tracking-tight text-fg sm:text-[48px]" aria-live="polite">
               <Odometer text={formatPrice(breakdown.total)} />
             </p>
             <p className="text-sm text-fg-muted">
               {breakdown.taxesAsApplicable ? TAXES_AS_APPLICABLE : 'Including GST'} · demo price
             </p>
             {foundingActive && (
-              <p className="mt-3 rounded-lg border border-gold/70 px-2.5 py-1.5 text-[11px] font-bold leading-snug text-accent">
+              <p className="mt-3 rounded-lg bg-sun px-2.5 py-1.5 text-[11px] font-bold leading-snug text-night">
                 {FOUNDING_LOCK_TEXT(lockMonths)}
               </p>
             )}
           </div>
 
           <div className="mt-6 flex h-1.5 overflow-hidden bg-line" aria-hidden="true">
-            <span className="h-full bg-gold transition-[width] duration-500" style={{ width: share(breakdown.slotTotal) }} />
+            <span className="h-full bg-brand transition-[width] duration-500" style={{ width: share(breakdown.slotTotal) }} />
             <span className="h-full bg-iris transition-[width] duration-500" style={{ width: share(breakdown.extrasTotal) }} />
             <span className="h-full bg-line-strong transition-[width] duration-500" style={{ width: share(breakdown.gst) }} />
           </div>
           <div className="mt-3 flex gap-4 text-[11px] text-fg-muted" aria-hidden="true">
-            <span className="flex items-center gap-1.5 text-fg-muted"><AddonIcon name="banner" className="h-4 w-4 text-gold" />Slot</span>
+            <span className="flex items-center gap-1.5 text-fg-muted"><AddonIcon name="banner" className="h-4 w-4 text-accent" />Slot</span>
             <span className="flex items-center gap-1.5 text-fg-muted">
               {breakdown.extraLines.length ? breakdown.extraLines.map((extra) => <AddonIcon key={extra.id} name={extraIcon[extra.id]} className="h-4 w-4 text-iris" />) : <AddonIcon name="priority" className="h-4 w-4 text-iris" />}
               Extras

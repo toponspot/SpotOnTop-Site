@@ -2,8 +2,8 @@ import { useRef } from 'react';
 import { cn } from '../../utils/cn';
 
 const SELECTED = {
-  gold: 'bg-gold-gradient text-navy border-transparent',
-  light: 'bg-gold-gradient text-navy border-transparent',
+  gold: 'bg-brand text-on-brand border-transparent',
+  light: 'bg-brand text-on-brand border-transparent',
   soft: 'bg-ink-750 text-fg border-transparent',
 };
 
@@ -12,7 +12,7 @@ const SELECTED = {
  * `mode="tabs"` exposes tab semantics; otherwise it behaves as a radio group.
  * Arrow keys move the selection, as with native radio buttons.
  *
- * Look: the selected option is a yellow gradient with dark text; the others are outlined (#3D3D3A).
+ * Look: the selected option is red with white text; the others are outlined.
  * `stretch` joins the options into one full-width bar (used for two-way toggles and tab strips).
  */
 export function SegmentedControl({

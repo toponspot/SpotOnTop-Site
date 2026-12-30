@@ -85,44 +85,29 @@ function decodeLand() {
   return points;
 }
 
+/** Colours from the theme file: red = India, navy (white in the dark theme) = USA, grey land on a white or navy sphere. */
 function readPalette(node) {
   const style = getComputedStyle(node);
-  const channel = (name) => `rgb(${style.getPropertyValue(name).trim().split(/\s+/).join(',')})`;
+  const triplet = (name) => style.getPropertyValue(name).trim().split(/\s+/).join(',');
+  const channel = (name, alpha = 1) => `rgba(${triplet(name)},${alpha})`;
   const light = document.documentElement.classList.contains('light');
-  return light
-    ? {
-        light,
-        sphereTop: '#FFFFFF',
-        sphereMid: '#FAF7F0',
-        sphereBottom: '#EBE4D2',
-        rim: 'rgba(217,170,55,0.85)',
-        glow: 'rgba(255,199,44,0.34)',
-        land: 'rgb(172,167,153)',
-        grid: 'rgba(110,100,80,0.16)',
-        text: channel('--fg'),
-        gold: '#DD9A12',
-        blue: '#4A63B5',
-        comet: '224,150,10',
-        headCore: 'rgba(235,160,20,1)',
-        headMid: 'rgba(224,150,10,0.65)',
-        headEdge: 'rgba(224,150,10,0)',
-      }
-    : {
-        light,
-        sphereTop: channel('--ink-800'),
-        sphereBottom: channel('--ink-950'),
-        rim: 'rgba(255,199,44,0.45)',
-        glow: 'rgba(255,199,44,0.28)',
-        land: channel('--fg-subtle'),
-        grid: 'rgba(255,199,44,0.10)',
-        text: channel('--fg'),
-        gold: '#FFC72C',
-        blue: '#8FA3D6',
-        comet: '255,205,70',
-        headCore: 'rgba(255,246,200,1)',
-        headMid: 'rgba(255,205,70,0.7)',
-        headEdge: 'rgba(255,199,44,0)',
-      };
+  return {
+    light,
+    sphereTop: channel(light ? '--ink-950' : '--ink-900'),
+    sphereBottom: channel(light ? '--ink-900' : '--ink-950'),
+    rim: channel(light ? '--line' : '--line-strong'),
+    glow: channel('--brand', light ? 0.14 : 0.24),
+    glowEdge: channel('--brand', 0),
+    land: channel(light ? '--line-strong' : '--fg-subtle'),
+    grid: channel('--fg', light ? 0.06 : 0.07),
+    text: channel('--fg'),
+    india: channel('--accent-ink'),
+    usa: channel('--iris-ink'),
+    comet: triplet('--accent-ink'),
+    headCore: light ? channel('--brand') : channel('--on-brand'),
+    headMid: channel('--accent-ink', 0.6),
+    headEdge: channel('--accent-ink', 0),
+  };
 }
 
 /** Faint latitude / longitude lines, projected once (unit sphere coordinates). */
@@ -226,7 +211,7 @@ export function Globe({ cities = [], direction = 'usa-to-india', showLabels = tr
 
       const glow = baseCtx.createRadialGradient(cx, cx, radius * 0.97, cx, cx, radius * 1.2);
       glow.addColorStop(0, palette.glow);
-      glow.addColorStop(1, 'rgba(255,199,44,0)');
+      glow.addColorStop(1, palette.glowEdge);
       baseCtx.fillStyle = glow;
       baseCtx.beginPath();
       baseCtx.arc(cx, cx, radius * 1.2, 0, Math.PI * 2);
@@ -234,7 +219,6 @@ export function Globe({ cities = [], direction = 'usa-to-india', showLabels = tr
 
       const body = baseCtx.createRadialGradient(cx - radius * 0.2, cx - radius * 0.3, radius * 0.05, cx, cx, radius);
       body.addColorStop(0, palette.sphereTop);
-      if (palette.sphereMid) body.addColorStop(0.55, palette.sphereMid);
       body.addColorStop(1, palette.sphereBottom);
       baseCtx.fillStyle = body;
       baseCtx.beginPath();
@@ -376,7 +360,7 @@ export function Globe({ cities = [], direction = 'usa-to-india', showLabels = tr
         const x = half + dx * cosT - dy * sinT;
         const y = half + dx * sinT + dy * cosT;
         const isUsa = city.market === 'usa';
-        const colour = isUsa ? palette.blue : palette.gold;
+        const colour = isUsa ? palette.usa : palette.india;
         ctx.globalAlpha = Math.min(1, city.z * 2.5);
         // outer halo ring, then a thick hollow ring
         ctx.strokeStyle = colour;
@@ -443,7 +427,7 @@ export function Globe({ cities = [], direction = 'usa-to-india', showLabels = tr
         const p = land[index];
         const [sx, sy] = place(p);
         ctx.globalAlpha = p.tint ? 0.45 + 0.5 * p.z : 0.2 + 0.55 * p.z;
-        ctx.fillStyle = p.tint === 1 ? palette.gold : p.tint === 2 ? palette.blue : palette.land;
+        ctx.fillStyle = p.tint === 1 ? palette.india : p.tint === 2 ? palette.usa : palette.land;
         ctx.fillRect(sx - dot / 2, sy - dot / 2, dot, dot);
       }
       ctx.globalAlpha = 1;
@@ -482,7 +466,7 @@ export function Globe({ cities = [], direction = 'usa-to-india', showLabels = tr
         ctx.clip();
         for (let index = 0; index < Math.min(2, india.length, usa.length); index += 1) {
           const arc = makeArc(usa[index], india[index], center, radius);
-          ctx.strokeStyle = index === 0 ? 'rgba(255,199,44,0.85)' : 'rgba(255,199,44,0.4)';
+          ctx.strokeStyle = `rgba(${palette.comet},${index === 0 ? 0.85 : 0.4})`;
           ctx.lineWidth = Math.max(1.2, size / 300);
           ctx.beginPath();
           ctx.moveTo(arc.a.x, arc.a.y);
@@ -511,8 +495,8 @@ export function Globe({ cities = [], direction = 'usa-to-india', showLabels = tr
         trips.forEach((trip) => {
           const age = (now - trip.start) / 1000;
           const landing = TRIP_SECONDS / (1 + TRAIL);
-          drawPulse(trip.from.x, trip.from.y, trip.from.market === 'usa' ? palette.blue : palette.gold, age / 0.9);
-          drawPulse(trip.to.x, trip.to.y, trip.to.market === 'usa' ? palette.blue : palette.gold, (age - landing) / 0.8);
+          drawPulse(trip.from.x, trip.from.y, trip.from.market === 'usa' ? palette.usa : palette.india, age / 0.9);
+          drawPulse(trip.to.x, trip.to.y, trip.to.market === 'usa' ? palette.usa : palette.india, (age - landing) / 0.8);
         });
 
         // Caption pill: fades in with the newest trip and out as it ends.
@@ -587,9 +571,9 @@ export function Globe({ cities = [], direction = 'usa-to-india', showLabels = tr
         ref={captionRef}
         aria-hidden="true"
         style={{ opacity: 0 }}
-        className="pointer-events-none absolute left-1/2 top-[1.5%] inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-gold/40 bg-ink-900/75 px-3.5 py-1.5 text-[12px] font-semibold text-fg backdrop-blur-sm"
+        className="pointer-events-none absolute left-1/2 top-[1.5%] inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-ink-950/85 px-3.5 py-1.5 text-[12px] font-semibold text-fg backdrop-blur-sm"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-coral" />
+        <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand" />
         <span ref={captionTextRef} />
       </span>
     </div>

@@ -41,7 +41,7 @@ export function CopyButton({ text, label = 'Copy', copiedLabel = 'Copied', class
       type="button"
       onClick={onClick}
       className={cn(
-        'inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs font-bold text-fg-muted transition-colors hover:border-gold hover:text-fg',
+        'inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs font-bold text-fg-muted transition-colors hover:border-brand hover:text-fg',
         className,
       )}
     >

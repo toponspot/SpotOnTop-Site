@@ -34,7 +34,8 @@ export const SITE = {
   social: {
     // Company LinkedIn (supplied 15 Dec 2026) uses the public page URL, not the /admin/dashboard/ link, which only admins can open.
     // Facebook and Instagram links removed for now (owner, 23 Dec 2026): icons still show, unlinked. Paste the URLs here to link them again.
-    company: { linkedin: 'https://www.linkedin.com/company/146939245/', facebook: '', instagram: '' },
+    // YouTube added in the rebrand (Dec 2026): the owner still has to send the channel URL.
+    company: { linkedin: 'https://www.linkedin.com/company/146939245/', facebook: '', instagram: '', youtube: '' },
     // Hemant Mehta's personal LinkedIn (supplied 15 Dec 2026): a person's profile, so it sits under founder.
     founder: { linkedin: 'https://www.linkedin.com/in/hemant-mehta-517316448/', instagram: '', facebook: '' },
   },

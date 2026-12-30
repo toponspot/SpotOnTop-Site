@@ -1,6 +1,6 @@
 import { cn } from '../../utils/cn';
 
-/** Splits `title` so `accent` (the last matching phrase) is yellow and upright. */
+/** Splits `title` so `accent` (the last matching phrase) is red and upright. */
 function withAccent(title, accent) {
   if (!accent || typeof title !== 'string') return title;
   const at = title.lastIndexOf(accent);
@@ -16,7 +16,7 @@ function withAccent(title, accent) {
 
 /**
  * Section heading block. Headline is Plus Jakarta Sans 800 (44px in the design, which the
- * 80% page scale shows as 44px on a 1280 screen); accent words are yellow, never italic.
+ * 80% page scale shows as 44px on a 1280 screen); accent words are red, never italic.
  */
 export function SectionHeader({ eyebrow, badge, title, accent, titleId, description, aside, className }) {
   return (

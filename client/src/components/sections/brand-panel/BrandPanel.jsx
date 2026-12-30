@@ -42,7 +42,7 @@ const RULES = {
 const STATUS_UI = {
   completed: { badge: 'done', label: 'Completed', icon: CheckCircle2, iconClass: 'text-mint-ink' },
   updating: { badge: 'iris', label: 'Updating', icon: Loader2, iconClass: 'text-accent animate-spin' },
-  pending: { badge: 'pending', label: 'Pending', icon: Clock3, iconClass: 'text-gold' },
+  pending: { badge: 'pending', label: 'Pending', icon: Clock3, iconClass: 'text-brand' },
 };
 
 const sameBrand = (a, b) => a.pitch === b.pitch && a.email === b.email;
@@ -240,7 +240,7 @@ function BrandPanelForm({ profile }) {
                   className={cn(
                     'h-1 transition-colors duration-300',
                     status[placement.id] === 'completed' && 'bg-mint/80',
-                    status[placement.id] === 'updating' && 'animate-pulse bg-gold',
+                    status[placement.id] === 'updating' && 'animate-pulse bg-brand',
                     status[placement.id] === 'pending' && 'bg-line-strong',
                   )}
                 />
@@ -327,7 +327,7 @@ export function BrandPanel() {
         titleId="panel-title"
         description="Change your pitch and contact email here. Save, and watch each place your brand appears update in turn. Your brand name is locked once verified."
         aside={
-          <Link to="/banner-submit" className="caps inline-flex h-11 shrink-0 items-center rounded-lg border border-line-strong px-5 text-[11px] font-extrabold text-fg transition-colors hover:border-gold">
+          <Link to="/banner-submit" className="caps inline-flex h-11 shrink-0 items-center rounded-lg border border-line-strong px-5 text-[11px] font-extrabold text-fg transition-colors hover:border-brand">
             New here? Place your banner →
           </Link>
         }

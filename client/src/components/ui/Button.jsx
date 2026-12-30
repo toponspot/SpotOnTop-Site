@@ -2,15 +2,15 @@ import { forwardRef } from 'react';
 import { cn } from '../../utils/cn';
 
 /*
-  Buttons: 12px corners (spec v2 wireframes), caps, .14em tracking, dark text on the yellow gradient.
+  Buttons: 12px corners, caps, .14em tracking. Main = red with white text; second = navy outline (white in the dark theme).
   Only transform-free colour transitions, so nothing shifts on hover.
 */
 const VARIANTS = {
   primary:
-    'bg-gold-gradient text-navy hover:brightness-[1.06] active:brightness-95',
-  outline: 'border border-line-strong bg-transparent text-fg hover:border-fg-subtle hover:bg-ink-750/50',
-  // Off-white button, used where it must differ from a yellow band (Join form).
-  light: 'bg-[#F5F4EE] text-[#262624] hover:bg-white',
+    'bg-brand text-on-brand hover:bg-brand-press active:bg-brand-press',
+  outline: 'border-[1.5px] border-fg bg-transparent text-fg hover:bg-ink-750',
+  // White button, used on the red band.
+  light: 'bg-on-brand text-brand hover:bg-on-brand/90',
   ghost: 'text-fg-muted hover:bg-ink-750/60 hover:text-fg',
   subtle: 'border border-line bg-ink-800 text-fg hover:border-line-strong',
 };

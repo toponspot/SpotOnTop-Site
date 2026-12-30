@@ -99,14 +99,14 @@ export function InstagramPreview({ brand }) {
 //     <div className="mx-auto w-full max-w-[640px] [container-type:inline-size]">
 //       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2A1670] via-[#4B2CA8] to-[#6D46D8] p-[6cqw] text-white shadow-card">
 //         <div aria-hidden="true" className="absolute -right-[10cqw] -top-[14cqw] h-[48cqw] w-[48cqw] rounded-full bg-white/10" />
-//         <div aria-hidden="true" className="absolute -bottom-[18cqw] right-[12cqw] h-[36cqw] w-[36cqw] rounded-full bg-gold/20" />
+//         <div aria-hidden="true" className="absolute -bottom-[18cqw] right-[12cqw] h-[36cqw] w-[36cqw] rounded-full bg-[#FFC72C]/20" />
 //         <span className="relative inline-flex items-center gap-2 rounded-full bg-black/25 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">
-//           Sponsored <span className="h-1 w-1 rounded-full bg-gold" aria-hidden="true" /> {brand.name}
+//           Sponsored <span className="h-1 w-1 rounded-full bg-[#FFC72C]" aria-hidden="true" /> {brand.name}
 //         </span>
 //         <p className="relative mt-[4cqw] max-w-[80%] break-words font-sans text-[length:6.4cqw] font-bold leading-[1.05] tracking-tight">{brand.name}</p>
 //         <p className="relative mt-[2.5cqw] max-w-[78%] text-[length:2.6cqw] leading-snug text-white/85">{brand.pitch}</p>
 //         <div className="relative mt-[5cqw] flex flex-wrap items-center gap-3">
-//           <span className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-[13px] font-bold text-navy">
+//           <span className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-[13px] font-bold text-[#262624]">
 //             See contact <ArrowRight className="h-4 w-4" aria-hidden="true" />
 //           </span>
 //           <span className="truncate text-xs text-white/75">{brand.email}</span>

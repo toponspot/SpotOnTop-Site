@@ -27,7 +27,7 @@ const PANEL_TABS = [
 ];
 
 // India is yellow, the USA is blue, everything else is grey.
-const MARKET_BAR = { india: 'bg-gold-bar', usa: 'bg-iris', other: 'bg-fg-subtle/70' };
+const MARKET_BAR = { india: 'bg-brand', usa: 'bg-iris', other: 'bg-fg-subtle/70' };
 
 function StatCard({ label, value, tone = 'default', live = false, demo, start }) {
   // Counts up the first time the section scrolls into view, then eases to each new live value.
@@ -130,15 +130,15 @@ function VisitorsChart({ history, demo }) {
         >
           <defs>
             <linearGradient id="visitors-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFC72C" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#FFC72C" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="rgb(var(--brand))" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="rgb(var(--brand))" stopOpacity="0.02" />
             </linearGradient>
           </defs>
           <path d={areaPath} fill="url(#visitors-fill)" />
           <path
             d={linePath}
             fill="none"
-            className="stroke-gold"
+            className="stroke-brand"
             strokeWidth="2"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -167,11 +167,11 @@ function VisitorsChart({ history, demo }) {
           </>
         )}
 
-        {/* The point being shown: the newest sample by default, with a soft gold halo. */}
+        {/* The point being shown: the newest sample by default, with a soft red halo. */}
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold transition-[opacity] duration-700',
+            'pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand transition-[opacity] duration-700',
             drawn ? 'opacity-100 delay-[900ms]' : 'opacity-0',
           )}
           style={{ left: `${shownX}%`, top: `${shownY}%` }}
@@ -209,7 +209,7 @@ function CityBreakdown({ cities, otherShare = 0, market, countries = [] }) {
         ))}
       </ul>
       <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-fg-muted">
-        <span className="flex items-center gap-1.5"><span className="h-2 w-2 bg-gold" aria-hidden="true" />India{countryPct('India') !== undefined && ` ${countryPct('India')}%`}</span>
+        <span className="flex items-center gap-1.5"><span className="h-2 w-2 bg-brand" aria-hidden="true" />India{countryPct('India') !== undefined && ` ${countryPct('India')}%`}</span>
         <span className="flex items-center gap-1.5"><span className="h-2 w-2 bg-iris" aria-hidden="true" />USA{countryPct('USA') !== undefined && ` ${countryPct('USA')}%`}</span>
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 bg-fg-subtle" aria-hidden="true" />
@@ -264,7 +264,7 @@ function WeeklyChart({ weekly }) {
             <div key={day.day} className="flex h-full flex-1 flex-col items-center justify-end gap-2" title={`${day.day}: ${formatNumber(sum)} visits`}>
               <div className="flex w-full flex-col justify-end overflow-hidden" style={{ height: `${(sum / max) * 100}%` }}>
                 <span className="block w-full bg-iris" style={{ height: `${(day.usa / sum) * 100}%` }} />
-                <span className="block w-full bg-gold" style={{ height: `${(day.india / sum) * 100}%` }} />
+                <span className="block w-full bg-brand" style={{ height: `${(day.india / sum) * 100}%` }} />
               </div>
               <span className="text-[11px] font-semibold text-fg-subtle">{day.day}</span>
             </div>

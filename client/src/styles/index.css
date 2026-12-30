@@ -15,69 +15,89 @@
 }
 
 /*
-  Design tokens: Spot On Top · Final design handover v2.1 (dark + yellow, Plus Jakarta Sans).
-  Surfaces are stored as RGB channels so Tailwind's opacity modifiers (bg-ink-800/60)
-  keep working in both themes.
+  THEME FILE: Spot On Top rebrand (Dec 2026). White base, red lead, yellow only as a small accent; dark theme = the reverse.
+  Every colour on the site is read from here (Tailwind names in tailwind.config.js, or rgb(var(--name)) in the other CSS files).
+  Never type a colour into a component. Values are RGB channels so opacity modifiers (bg-brand/10) work in both themes.
+  Rules: never yellow text on white, never white text on yellow. Yellow is only a dot, a DEMO tag or a small badge.
 
-  Dark surfaces
-    ink-950  #1F1F1E  main background
-    ink-900  #262624  primary surface, inner rows, inputs
-    ink-850  #2A2A28  raised surface (modals)
-    ink-800  #30302E  panels and cards
-    ink-750  #3A3A37  hover / selected row
-    line     #3D3D3A  borders and dividers
+  First visit always opens in light, whatever the phone setting is (see the script in index.html).
 */
 @layer base {
-
-  :root,
-  :root.light .force-dark {
-    color-scheme: dark;
-    --ink-950: 31 31 30;
-    --ink-900: 38 38 36;
-    --ink-850: 42 42 40;
-    --ink-800: 48 48 46;
-    --ink-750: 58 58 55;
-    --section-a: 38 38 36;
-    --section-b: 31 31 30;
-    --line: 61 61 58;
-    --line-strong: 86 86 80;
-    --fg: 245 244 238;
-    --fg-muted: 194 192 182;
-    --fg-subtle: 168 166 156;
-    --accent-ink: 255 199 44;
-    --mint-ink: 127 211 168;
-    --iris-ink: 143 163 214;
-    --coral-ink: 229 83 75;
+  :root {
+    /* Brand constants, the same in both themes */
+    --brand: 217 35 30; /*        #D9231E buttons, rank circles, charts */
+    --brand-press: 183 26 22; /*  #B71A16 hover and pressed */
+    --on-brand: 255 255 255;
+    --sun: 255 200 0; /*          #FFC800 yellow accent: dots, DEMO tag, small badges */
+    --night: 20 21 26; /*         #14151A text on yellow */
+    --direct: 154 160 178; /*     #9AA0B2 "Direct" in the source split */
   }
 
-  /*
-    Light theme. Contrast measured against the white / warm-grey surfaces:
-    yellow TEXT is #946300 (4.9:1). #E09A00 is only 2.3:1, so it is for dots, lines and icons only.
-  */
+  /* Light (default) */
+  :root,
   :root.light {
     color-scheme: light;
-    --ink-950: 245 244 238;
-    --ink-900: 238 236 228;
-    --ink-850: 250 249 245;
-    --ink-800: 255 255 255;
-    --ink-750: 232 229 219;
-    --section-a: 251 250 246;
-    --section-b: 245 244 238;
-    --line: 221 218 208;
-    --line-strong: 190 187 176;
-    --fg: 38 38 36;
-    --fg-muted: 85 83 76;
-    --fg-subtle: 111 109 100;
-    --accent-ink: 148 99 0;
+    --ink-950: 255 255 255; /*   page */
+    --ink-900: 244 245 249; /*   inner rows  #F4F5F9 */
+    --ink-850: 255 255 255; /*   pop-up windows */
+    --ink-800: 255 255 255; /*   cards */
+    --ink-750: 236 238 244; /*   hover */
+    --field: 255 255 255;
+    --section-a: 244 245 249;
+    --section-b: 255 255 255;
+    --footer: 244 245 249;
+    --line: 225 227 234; /*      #E1E3EA */
+    --line-strong: 190 194 207;
+    --fg: 20 21 26;
+    --fg-muted: 107 112 128; /*  #6B7080 */
+    --fg-subtle: 107 112 128;
+    --accent-ink: 217 35 30; /*  red text and links */
     --mint-ink: 31 122 82;
-    --iris-ink: 63 86 158;
-    --coral-ink: 192 57 47;
+    --iris-ink: 20 21 26; /*     USA, Google: navy */
+    --coral-ink: 217 35 30;
+    --card-shadow: 0 6px 20px rgb(20 21 26 / 0.07);
+    --bar-shadow: 0 -6px 20px rgb(20 21 26 / 0.08);
+  }
+
+  /* Dark = the reverse. Red TEXT uses the lighter #FF5A54: #D9231E on navy is only 3.7:1. */
+  :root.dark,
+  .force-dark {
+    color-scheme: dark;
+    --ink-950: 20 21 26; /*      #14151A */
+    --ink-900: 32 35 45;
+    --ink-850: 24 26 34;
+    --ink-800: 24 26 34; /*      #181A22 */
+    --ink-750: 44 47 59;
+    --field: 20 21 26;
+    --section-a: 24 26 34;
+    --section-b: 20 21 26;
+    --footer: 20 21 26;
+    --line: 44 47 59;
+    --line-strong: 86 91 111;
+    --fg: 255 255 255;
+    --fg-muted: 163 168 186; /*  #A3A8BA */
+    --fg-subtle: 163 168 186;
+    --accent-ink: 255 90 84; /*  #FF5A54 */
+    --mint-ink: 127 211 168;
+    --iris-ink: 255 255 255;
+    --coral-ink: 255 90 84;
+    --card-shadow: none;
+    --bar-shadow: 0 -6px 20px rgb(0 0 0 / 0.35);
+  }
+
+  /* Logo and illustration pairs: only the one for the current theme is shown. */
+  :root.dark .on-light,
+  :root:not(.dark) .on-dark {
+    display: none;
   }
 
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6.5rem;
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgb(var(--brand) / 0.15);
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
   }
 
   body {
@@ -87,11 +107,12 @@
   }
 
   ::selection {
-    @apply bg-gold text-navy;
+    background: rgb(var(--brand) / 0.2);
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ink-950;
+    outline: 2px solid rgb(var(--accent-ink));
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

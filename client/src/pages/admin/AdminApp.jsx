@@ -37,9 +37,8 @@ function Login({ onDone }) {
 
   return (
     <form className="login" onSubmit={submit}>
-      <b style={{ fontSize: 18 }}>
-        Spot<i style={{ color: 'var(--y)', fontStyle: 'normal' }}>On</i>Top <span style={{ color: 'var(--mu)', fontWeight: 500 }}>· admin</span>
-      </b>
+      <img src="/brand/logo-dark.svg" alt="Spot On Top" width="440" height="100" style={{ width: 'auto', height: 34 }} />
+      <p style={{ color: 'var(--mu)', margin: '8px 0 0' }}>Admin</p>
       <label htmlFor="adm-user">Username</label>
       <input id="adm-user" value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" />
       <label htmlFor="adm-pass">Password</label>
@@ -69,7 +68,7 @@ export default function AdminApp() {
     meta.content = 'noindex,nofollow';
     document.head.appendChild(meta);
     const title = document.title;
-    document.title = 'Spot On Top · Admin';
+    document.title = 'Admin | Spot On Top';
     window.scrollTo(0, 0);
     return () => {
       html.style.zoom = previous;
@@ -99,7 +98,8 @@ export default function AdminApp() {
   return (
     <div className="sot-admin">
       <header>
-        <b>Spot<i>On</i>Top <span style={{ color: 'var(--mu)', fontWeight: 500 }}>· {section}</span></b>
+        <img src="/brand/logo-dark.svg" alt="Spot On Top" width="440" height="100" style={{ width: 'auto', height: 32 }} />
+        <span style={{ color: 'var(--mu)', fontSize: 16 }}>{section}</span>
         <span className="sp" />
         <NavLink to="/admin" end className={tab}>Leads</NavLink>
         <NavLink to="/admin/banners" className={tab}>Banners</NavLink>

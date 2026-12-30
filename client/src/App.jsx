@@ -24,6 +24,7 @@ const BlogPage = page(() => import('./pages/BlogPage'), 'BlogPage');
 const BlogPostPage = page(() => import('./pages/BlogPage'), 'BlogPostPage');
 const ContactPage = page(() => import('./pages/ContactPage'), 'ContactPage');
 const BrandsPage = page(() => import('./pages/BrandsPage'), 'BrandsPage');
+const ComingSoonPage = page(() => import('./pages/ComingSoonPage'), 'ComingSoonPage');
 const InternalTrafficPage = page(() => import('./pages/InternalTrafficPage'), 'InternalTrafficPage');
 
 /**
@@ -57,7 +58,7 @@ export default function App() {
       <RouteTracker />
       <a
         href="#main"
-        className="sr-only z-[100] rounded-lg bg-gold px-4 py-2 font-bold text-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[100] rounded-lg bg-brand px-4 py-2 font-bold text-on-brand focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
@@ -73,6 +74,8 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/brands" element={<BrandsPage />} />
+          {/* Placeholder pages for new facilities: reachable by address only, not in the menu. */}
+          {['coupons', 'creators', 'community', 'news', 'app'].map((id) => <Route key={id} path={`/${id}`} element={<ComingSoonPage key={id} id={id} />} />)}
           <Route path="/internal-on" element={<InternalTrafficPage on />} />
           <Route path="/internal-off" element={<InternalTrafficPage on={false} />} />
           <Route path="/terms" element={<LegalPage doc="terms" />} />

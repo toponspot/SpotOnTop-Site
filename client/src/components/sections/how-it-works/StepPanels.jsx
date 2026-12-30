@@ -34,7 +34,7 @@ export function ChooseSpotPanel({ slots, selectedSlotId, onSelect }) {
               // Design: unselected rows are plain #262624; the selected row gets a 6% yellow tint
               // and a dashed 1px yellow outline.
               'group relative flex w-full flex-col gap-3 border border-transparent px-4 py-4 text-left transition-colors sm:flex-row sm:items-center sm:justify-between sm:px-6 xl:flex-1 xl:py-1.5',
-              selected ? 'bg-gold/[0.06]' : 'bg-ink-900',
+              selected ? 'bg-brand/[0.06]' : 'bg-ink-900',
             )}
           >
             {/* SVG outline gives an even 4px dash / 4px gap, which CSS border-dashed cannot. */}
@@ -46,7 +46,7 @@ export function ChooseSpotPanel({ slots, selectedSlotId, onSelect }) {
                 fill="none"
                 strokeWidth="1"
                 strokeDasharray="4 4"
-                className={cn('transition-colors', selected ? 'stroke-gold' : 'stroke-transparent group-hover:stroke-line-strong')}
+                className={cn('transition-colors', selected ? 'stroke-brand' : 'stroke-transparent group-hover:stroke-line-strong')}
               />
             </svg>
             <span className="min-w-0">
@@ -160,7 +160,7 @@ export function QuotePanel({ slotId }) {
         )}
       </dl>
 
-      <div className="mt-2.5 flex items-center justify-between gap-3 rounded-lg border border-dashed border-gold/60 bg-gold/[0.07] px-3.5 py-2.5">
+      <div className="mt-2.5 flex items-center justify-between gap-3 rounded-lg border border-dashed border-brand/60 bg-brand/[0.07] px-3.5 py-2.5">
         <div>
           <p className="text-[13px] font-semibold text-fg">Quote total</p>
           <p className="text-[11px] text-fg-subtle">{quote.taxesAsApplicable ? TAXES_AS_APPLICABLE : 'Inclusive of all taxes'}</p>
@@ -176,7 +176,7 @@ export function QuotePanel({ slotId }) {
 const TIMELINE = [
   { title: 'Request Received', note: 'We reply within one working day', Icon: MessageSquareText, circle: 'border-mint/70 text-mint-ink' },
   { title: 'Advance received', note: 'Go-live starts after the advance', Icon: CircleDollarSign, circle: 'border-mint/70 text-mint-ink' },
-  { title: 'Banner live', note: 'Sponsored, with your contact card', Icon: Radio, circle: 'border-gold text-accent', live: true },
+  { title: 'Banner live', note: 'Sponsored, with your contact card', Icon: Radio, circle: 'border-brand text-accent', live: true },
 ];
 
 /** Vertical timeline: three outlined status marks joined by a thin green line. */

@@ -21,9 +21,9 @@ export function Trust() {
                 </li>
               ))
               : Array.from({ length: 6 }, (_, i) => (
-                // Partner logos are not in yet: each tile says "Coming soon" on a soft yellow wash.
-                <li key={i} className="flex h-14 flex-col items-center justify-center gap-1 rounded-lg border border-gold/40 bg-gradient-to-br from-gold/20 via-gold/5 to-transparent px-2 text-center sm:h-20">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                // Partner logos are not in yet: each tile says "Coming soon" in a grey dashed box.
+                <li key={i} className="flex h-14 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-line px-2 text-center sm:h-20">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
                   <span className="caps text-[11px] font-extrabold leading-tight text-accent">Coming soon</span>
                 </li>
               ))}
@@ -37,8 +37,8 @@ export function Trust() {
               <Fill id="F093" className="mt-1 whitespace-pre-line text-sm text-fg-muted" placeholderClassName="mt-2 !items-start !py-3 !text-left" />
             </div>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-fg-muted">
-            A product of {SITE.company} · {SITE.address} · <a href={`mailto:${SITE.emails.sales}`} className="text-fg hover:text-accent">{SITE.emails.sales}</a>
+          <p className="mt-4 text-sm leading-relaxed text-fg">
+            {SITE.address} · <a href={`mailto:${SITE.emails.sales}`} className="text-fg hover:text-accent">{SITE.emails.sales}</a>
           </p>
         </div>
       </div>

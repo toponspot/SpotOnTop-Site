@@ -83,11 +83,11 @@ export function QuoteRequestModal({ open, onClose, reference, brandName, breakdo
         ))}
         <div className="flex items-center justify-between pt-3">
           <dt className="font-semibold">Estimated total</dt>
-          <dd className="font-sans text-2xl font-extrabold tabular-nums text-accent">{formatPrice(breakdown.total)}</dd>
+          <dd className="font-sans text-2xl font-extrabold tabular-nums text-fg">{formatPrice(breakdown.total)}</dd>
         </div>
       </dl>
       {founding && (
-        <p className="mt-4 rounded-lg border border-gold/70 px-3 py-2 text-xs font-bold leading-snug text-accent">
+        <p className="mt-4 rounded-lg bg-sun px-3 py-2 text-xs font-bold leading-snug text-night">
           {FOUNDING_LOCK_TEXT(lockMonths)}
         </p>
       )}

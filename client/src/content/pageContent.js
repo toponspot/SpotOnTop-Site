@@ -6,7 +6,7 @@
  *  site_content.json (a copy of the build package's content/site_content.json).
  *
  *  HOW TO FILL A SLOT: put the approved words in FINAL below, under the slot's ID, and rebuild. Nothing else
- *  changes. Until a slot has text, the page shows a yellow dashed box naming what is still needed (set
+ *  changes. Until a slot has text, the page shows a grey dashed box naming what is still needed (set
  *  SHOW_EMPTY_SLOTS to false to hide those boxes instead).
  *
  *  DRAFTS holds the suggested wording the spec already gives (status DRAFT). It is shown until FINAL replaces it.
@@ -23,7 +23,7 @@ export const FINAL = {
   F087: 'Aryan, Director, Orator Hype Private Limited · sales@spotontop.com · reply within 48 hours', // temporary until the lawyer reviews
 };
 
-/** Show yellow dashed "to be supplied" boxes for empty slots. */
+/** Show grey dashed "to be supplied" boxes for empty slots. */
 export const SHOW_EMPTY_SLOTS = true;
 
 /** Suggested wording from the spec (DRAFT items). Review, then copy the final version into FINAL. */
@@ -102,14 +102,14 @@ export const DRAFTS = {
   // Contact Us
   F073: 'Talk to a real person.',
   // Home
-  F090: 'Be Seen On Top.',
+  F090: 'Be Seen On Top',
 
   // ── Founder broadcast script (Hemant Mehta with Nadeem Memon), added 15 Dec 2026 ──
   // All drafts below need Hemant/Aryan approval before they move to FINAL.
 
   // About Us
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
-  F002: 'A digital billboard that shows its proof.',
+  F002: 'A business media platform for brands, local shopkeepers and creators, across India and the USA.',
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
   F003: 'Even very good brands stay invisible. Everyone is shouting, the noise is so loud that customers simply cannot find you. And the money spent on ads rarely comes back with a clear account.',
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
@@ -126,7 +126,7 @@ export const DRAFTS = {
   F012: '2025 · Planned Spot On Top with the team at Orator Hype Private Limited.',
   F013: '2026 · Launched Spot On Top on social media and opened the website with live banner spots.',
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
-  F024: 'We never show fake numbers. Whatever you see is real.',
+  F024: 'Numbers marked Sample data · demo are examples. Real numbers start after go-live, and we always show where traffic comes from.',
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
   F025: 'We do not promise sales. We give you proof, and you decide.',
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
@@ -144,7 +144,7 @@ export const DRAFTS = {
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
   F049: 'Your banner on a real, live spot on the website.',
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
-  F050: "Proof, not guesswork: your banner's views and clicks are counted openly, with no fake or bought traffic.",
+  F050: "Proof, not guesswork: your banner's views and clicks are counted openly. We do not use fake or bot traffic.",
   // Founder broadcast script (draft, needs Hemant/Aryan approval)
   F051: 'A clear price before you book. No hidden extras: what you see is what you pay.',
 
@@ -234,7 +234,7 @@ Today we are starting with social media. Then the website opens, with its live b
 
 An invitation
 
-If your business is good but people cannot see you, talk to me. Be seen on top.
+If your business is good but people cannot see you, talk to me. Be seen on top
 
 Book a spot, or talk to our team first.`,
 };

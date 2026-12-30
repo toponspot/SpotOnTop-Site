@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS payments (
 CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   ts TEXT NOT NULL, day TEXT NOT NULL, -- day = IST calendar day
-  type TEXT NOT NULL,                  -- visit | impression | click | contact_click
+  type TEXT NOT NULL,                  -- visit | impression | click | contact_click | feature_click
   banner_id INTEGER, view_id TEXT,
   session_id TEXT NOT NULL, visitor_id TEXT NOT NULL,
   source TEXT, medium TEXT, campaign TEXT, country TEXT, device TEXT,

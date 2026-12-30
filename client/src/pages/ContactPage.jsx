@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Block, FaqList, PageHero, TextLines, usePageMeta } from '../components/page/PageParts';
 import { FinalCta } from '../components/sections/home/FinalCta';
@@ -12,7 +12,6 @@ import { FAQ_ALL } from '../content/pageContent';
 import { fillText } from '../content/fill';
 import { useApiMutation } from '../hooks/useApiMutation';
 import { getTracking } from '../utils/tracking';
-import officePhoto from '../assets/images/office.png';
 import socialPattern from '../assets/images/social-pattern.svg';
 
 const LABELS = { linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' };
@@ -49,7 +48,7 @@ function ContactForm() {
       <TextField id="ct-role" aria-label="I am a… (brand / agency / other)" placeholder="I am a… (brand / agency / other)" {...bind('role')} />
       <TextArea id="ct-msg" aria-label="Message" placeholder="Message" rows={3} maxLength={2000} {...bind('message')} />
       <label className="flex items-start gap-2 text-xs text-fg-subtle">
-        <input type="checkbox" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-0.5 accent-[#FFC72C]" />
+        <input type="checkbox" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-0.5 accent-brand" />
         <span>I agree to the <Link to="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.</span>
       </label>
       {errors.consent && <p role="alert" className="-mt-1 text-xs font-semibold text-coral-ink">{errors.consent}</p>}
@@ -80,10 +79,10 @@ export function ContactPage() {
           <div className="lg:pt-2">
             <p className="caps text-[11px] font-extrabold text-accent sm:text-xs">Direct</p>
             {fillText('NEW_CONTACT_DIRECT')
-              ? <p className="mt-4 leading-relaxed text-fg-muted">{fillText('NEW_CONTACT_DIRECT')}</p>
+              ? <p className="mt-4 leading-relaxed text-fg">{fillText('NEW_CONTACT_DIRECT')}</p>
               : <TextLines count={3} className="mt-4" label="Intro text to be supplied" />}
-            <ul className="mt-5 space-y-1.5 text-fg-muted">
-              <li><a href={`mailto:${SITE.emails.sales}`} className="hover:text-accent">{SITE.emails.sales}</a></li>
+            <ul className="mt-5 space-y-1.5 text-fg">
+              <li><a href={`mailto:${SITE.emails.sales}`} className="text-accent hover:underline">{SITE.emails.sales}</a></li>
               <li>{SITE.emails.ceo.replace(/^ceo/, 'CEO')}</li>
               <li>Phone / WhatsApp {fillText('F074') || FILL}</li>
               <li>Reply time: {fillText('F076') || <span className="text-accent">[CONFIRM]</span>}</li>
@@ -92,15 +91,18 @@ export function ContactPage() {
         </div>
       </Block>
 
-      {/* 3 · Find us: map / office photo (left), social links (right) */}
+      {/* 3 · Find us: write to us (left), social links (right). The office photo was removed in the rebrand. */}
       <Block id="find-us" kicker="Find us" tone="b">
         <div className="grid gap-4 md:grid-cols-2">
-          {/* F078: office photo supplied by the owner, 15 Dec 2026 */}
-          <img src={officePhoto} alt="The Spot On Top office" width={1600} height={900} loading="lazy" decoding="async" className="aspect-video w-full rounded-lg border border-line object-cover" />
+          <div className="flex min-h-[140px] flex-col items-center justify-center rounded-lg border border-line bg-ink-800 p-5 text-center">
+            <Mail className="h-9 w-9 text-accent" strokeWidth={1.75} aria-hidden="true" />
+            <p className="mt-3 text-lg font-extrabold text-fg">Write to us</p>
+            <a href={`mailto:${SITE.emails.sales}`} className="mt-1 text-accent hover:underline">{SITE.emails.sales}</a>
+          </div>
           {social.length ? (
             <div className="relative flex min-h-[140px] flex-col items-center justify-center overflow-hidden rounded-lg border border-line bg-ink-800 p-5 text-center">
               {/* Decorative social-media pattern, kept faint so the icons stay the focus. */}
-              <img src={socialPattern} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-[0.14]" />
+              <img src={socialPattern} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-20" />
               <p className="caps relative text-[11px] font-extrabold text-accent">Social links</p>
               <ul className="relative mt-4 flex flex-wrap items-center justify-center gap-3">
                 {social.map(([k, network, url, label]) => (
@@ -112,7 +114,7 @@ export function ContactPage() {
                         rel="noopener noreferrer"
                         aria-label={label}
                         title={label}
-                        className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-ink-900 text-fg transition-colors hover:border-gold hover:text-accent [&>svg]:h-6 [&>svg]:w-6"
+                        className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-ink-900 text-fg transition-colors hover:border-brand hover:text-accent [&>svg]:h-6 [&>svg]:w-6"
                       >
                         {SOCIAL_ICONS[network]}
                       </a>

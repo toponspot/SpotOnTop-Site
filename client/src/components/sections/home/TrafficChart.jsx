@@ -47,23 +47,23 @@ export function TrafficChart({ series = [], rangeLabel }) {
           className={cn('pointer-events-none absolute inset-0 h-full w-full overflow-visible transition-[clip-path] duration-[1100ms] ease-out', drawn ? '[clip-path:inset(-4px_-4px_-4px_0)]' : '[clip-path:inset(-4px_100%_-4px_0)]')}>
           <defs>
             <linearGradient id="home-traffic-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFC72C" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#FFC72C" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="rgb(var(--brand))" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="rgb(var(--brand))" stopOpacity="0.02" />
             </linearGradient>
           </defs>
           <path d={`${line} L100,100 L0,100 Z`} fill="url(#home-traffic-fill)" />
-          <path d={line} fill="none" className="stroke-gold" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <path d={line} fill="none" className="stroke-brand" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </svg>
         {inspected !== null && (
           <>
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-px bg-line-strong" style={{ left: `${x(shown)}%` }} />
             <span aria-hidden="true" style={{ left: `${x(shown)}%` }}
-              className={cn('pointer-events-none absolute -top-1 -translate-y-full whitespace-nowrap border border-line-strong bg-ink-900 px-2.5 py-1 text-xs font-semibold text-fg', x(shown) < 15 ? 'translate-x-0' : x(shown) > 85 ? '-translate-x-full' : '-translate-x-1/2')}>
+              className={cn('pointer-events-none absolute -top-1 -translate-y-full whitespace-nowrap rounded border border-line bg-ink-850 px-2.5 py-1 text-xs font-semibold text-fg', x(shown) < 15 ? 'translate-x-0' : x(shown) > 85 ? '-translate-x-full' : '-translate-x-1/2')}>
               {formatNumber(values[shown])} visits · {dayLabel(series[shown].day)}
             </span>
           </>
         )}
-        <span aria-hidden="true" className="pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" style={{ left: `${x(shown)}%`, top: `${y(values[shown])}%` }} />
+        <span aria-hidden="true" className="pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand" style={{ left: `${x(shown)}%`, top: `${y(values[shown])}%` }} />
       </div>
       <div className="mt-2 flex justify-between text-xs text-fg-muted" aria-hidden="true">
         <span>{dayLabel(series[0].day)}</span>

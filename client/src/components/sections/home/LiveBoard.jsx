@@ -15,7 +15,7 @@ import { DemoBadge } from '../../ui/DemoBadge';
 import { Section } from '../../ui/Section';
 
 const MAX_CARDS = 5; // + the "Your brand here" slot = 6 cards, then "See all"
-const STATUS_TONE = { Demo: 'bg-gold text-navy', Live: 'bg-[#22A55B] text-white', Scheduled: 'bg-iris text-navy', Ended: 'bg-ink-750 text-fg-muted' };
+const STATUS_TONE = { Demo: 'bg-sun text-night', Live: 'bg-brand text-on-brand', Scheduled: 'bg-night text-on-brand', Ended: 'bg-ink-750 text-fg-muted' };
 const shortDate = (iso) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) : '');
 const isoIn = (days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
 
@@ -53,16 +53,16 @@ function BannerCard({ banner, demo }) {
     </div>
   );
   return (
-    <article ref={ref} className="flex w-[82vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-lg border border-line bg-ink-800 sm:w-auto sm:max-w-none">
+    <article ref={ref} className="flex w-[82vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-lg border border-line bg-ink-800 shadow-card sm:w-auto sm:max-w-none">
       {banner.website ? (
         <a href={banner.website} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackClick(banner.id)} aria-label={`${banner.brandName}, opens the brand's website`}>{visual}</a>
       ) : visual}
       <div className="flex flex-1 flex-col gap-2 px-4 py-3">
         {catalog && <p className="text-xs text-fg-subtle">{catalog.name}</p>}
         <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fg-muted">
-          <div className="flex items-center gap-1"><Eye className="h-3.5 w-3.5" aria-hidden="true" /><dt className="sr-only">Views today</dt><dd><b className="text-accent tabular">{formatNumber(views)}</b> views</dd></div>
-          <div className="flex items-center gap-1"><MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" /><dt className="sr-only">Clicks today</dt><dd><b className="text-accent tabular">{formatNumber(clicks)}</b> clicks</dd></div>
-          <div><dt className="sr-only">Click rate today</dt><dd><b className="text-accent tabular">{views ? formatPercent(clicks / views) : '0.0%'}</b> rate</dd></div>
+          <div className="flex items-center gap-1"><Eye className="h-3.5 w-3.5" aria-hidden="true" /><dt className="sr-only">Views today</dt><dd><b className="text-fg tabular">{formatNumber(views)}</b> views</dd></div>
+          <div className="flex items-center gap-1"><MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" /><dt className="sr-only">Clicks today</dt><dd><b className="text-fg tabular">{formatNumber(clicks)}</b> clicks</dd></div>
+          <div><dt className="sr-only">Click rate today</dt><dd><b className="text-fg tabular">{views ? formatPercent(clicks / views) : '0.0%'}</b> rate</dd></div>
         </dl>
         <p className="mt-auto flex items-center justify-between text-xs text-fg-subtle">
           <span>Today{demo ? ' · Sample data · demo' : ''}</span>
@@ -79,11 +79,11 @@ function YourBrandHere({ extra }) {
     <button
       type="button"
       onClick={() => openBooking()}
-      className="sot-slot flex min-h-[220px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col items-center justify-center rounded-lg border-2 border-dashed border-gold/80 px-6 text-center transition-colors hover:bg-ink-800 sm:w-auto sm:max-w-none"
+      className="sot-slot flex min-h-[220px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-ink-800 px-6 text-center transition-colors hover:bg-ink-750 sm:w-auto sm:max-w-none"
     >
       <span className="caps text-sm font-extrabold text-accent">Your brand here</span>
       <span className="mt-1 text-sm text-fg-muted">Empty slot · Book this spot</span>
-      {extra && <span className="mt-3 rounded-full border border-gold/70 px-3 py-1 text-xs font-bold text-accent">{extra}</span>}
+      {extra && <span className="mt-3 rounded-full border border-brand/70 px-3 py-1 text-xs font-bold text-accent">{extra}</span>}
     </button>
   );
 }
@@ -108,7 +108,7 @@ export function LiveBoard({ home }) {
   return (
     <Section id="banners" tone={900} aria-labelledby="board-title" className="overflow-x-clip !py-10 sm:!py-14 lg:!py-20">
       <p className="caps flex items-center gap-2 text-[11px] font-extrabold text-accent sm:text-xs">
-        <span className="h-2 w-2 rounded-full bg-[#22A55B]" aria-hidden="true" /> Live banner board
+        <span className="h-2 w-2 rounded-full animate-pulse-dot bg-brand" aria-hidden="true" /> Live banner board
       </p>
       <h2 id="board-title" className="mt-3 text-[30px] font-extrabold leading-[1.08] tracking-[-0.035em] text-fg sm:text-[40px] lg:text-[48px]">Brands being seen right now</h2>
 

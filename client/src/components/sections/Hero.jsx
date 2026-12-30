@@ -95,8 +95,8 @@ export function Hero() {
       <Container className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,600px)] xl:gap-14 2xl:grid-cols-[minmax(0,720px)_minmax(0,820px)] 2xl:justify-between">
         <div className="max-w-[720px]">
           <p className="caps flex items-center gap-2.5 text-[11px] font-extrabold text-accent sm:text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-            Interactive advertising marketplace
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+            Business media platform
           </p>
           <h1 className="mt-5 text-[56px] font-extrabold leading-none tracking-[-0.035em] text-fg sm:text-[84px] lg:text-[96px] 2xl:text-[115px]">
             Be Seen <span className="block text-accent">On Top</span>
@@ -131,7 +131,7 @@ export function Hero() {
                     onClick={() => setMode(option.value)}
                     className={cn(
                       'flex h-12 items-center justify-center gap-2.5 whitespace-nowrap border bg-ink-800 px-3 text-[13px] font-semibold transition-colors 2xl:px-4 2xl:text-sm',
-                      selected ? 'border-gold text-fg' : 'border-transparent text-fg-muted hover:border-line-strong hover:text-fg',
+                      selected ? 'border-brand text-fg' : 'border-transparent text-fg-muted hover:border-line-strong hover:text-fg',
                     )}
                   >
                     <Landmark country={option.landmark} className={cn('h-6 w-6', selected ? 'text-accent' : 'text-fg-subtle')} />
@@ -193,7 +193,7 @@ export function Hero() {
               <div className="w-[150px] shrink-0 sm:w-[250px]">
                 {arcFrom && arcTo && (
                   <p className="mb-2 flex justify-end">
-                    <span className="caps inline-flex max-w-full items-center gap-1.5 truncate rounded-lg border border-gold/70 px-2 py-1 text-[11px] font-extrabold text-accent">
+                    <span className="caps inline-flex max-w-full items-center gap-1.5 truncate rounded-lg border border-brand/70 px-2 py-1 text-[11px] font-extrabold text-accent">
                       {arcFrom.name} → {arcTo.name}
                     </span>
                   </p>

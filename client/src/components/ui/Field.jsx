@@ -2,13 +2,13 @@ import { forwardRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
-/** Inputs sit on a panel, so the default is the darker #262624; `raised` is #30302E for inputs on a #262624 card. */
-const SURFACES = { default: 'bg-ink-900', transparent: 'bg-transparent', raised: 'bg-ink-800' };
+/** White fields in the light theme, navy in the dark one. */
+const SURFACES = { default: 'bg-field', transparent: 'bg-field', raised: 'bg-field' };
 
 export { SURFACES as inputSurfaces };
 
 export const inputClasses =
-  'w-full rounded-lg border border-line px-3.5 text-sm text-fg placeholder:text-fg-subtle transition-[border-color,box-shadow] duration-150 hover:border-line-strong focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40 focus-visible:ring-offset-0';
+  'w-full rounded-lg border border-line px-3.5 text-sm text-fg placeholder:text-fg-subtle transition-[border-color,box-shadow] duration-150 hover:border-line-strong focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand/40 focus-visible:ring-offset-0';
 
 const errorClasses = 'border-coral focus:border-coral focus:ring-coral/30 animate-shake';
 

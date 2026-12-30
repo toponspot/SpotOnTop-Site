@@ -29,13 +29,13 @@ function VoteReport() {
       <ol className="mt-4 space-y-2 sm:mt-6 sm:space-y-2.5">
         {(data?.top ?? [null, null, null]).map((b, i) => (
           <li key={b?.id ?? i} className="flex items-center gap-3 rounded-lg border border-line bg-ink-800 px-4 py-2.5 sm:py-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-extrabold text-navy">{i + 1}</span>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-extrabold text-on-brand">{i + 1}</span>
             {b ? <span className="flex-1 truncate font-bold text-fg">{b.name}</span> : <Skeleton className="h-5 flex-1" />}
             {b && <span className="text-sm font-bold text-fg tabular">{formatNumber(b.votes)} votes</span>}
           </li>
         ))}
       </ol>
-      <Link to="/connect#community-pick" className="mt-5 inline-flex h-12 items-center gap-2 rounded-lg border-2 border-gold px-5 font-extrabold text-accent hover:bg-gold hover:text-navy">
+      <Link to="/connect#community-pick" className="mt-5 inline-flex h-12 items-center gap-2 rounded-lg border-[1.5px] border-fg px-5 font-extrabold text-fg hover:bg-ink-750">
         Vote on Connect <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-fg-subtle">
@@ -62,11 +62,11 @@ function HomeFaq() {
                 <button type="button" id={`hfaq-b-${index}`} aria-expanded={isOpen} aria-controls={`hfaq-p-${index}`} onClick={() => setOpen(isOpen ? -1 : index)}
                   className="flex w-full items-center justify-between gap-3 py-3 text-left font-bold text-fg sm:py-4">
                   {item.q}
-                  {isOpen ? <X className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> : <Plus className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />}
+                  {isOpen ? <X className="h-4 w-4 shrink-0 text-fg" aria-hidden="true" /> : <Plus className="h-4 w-4 shrink-0 text-fg" aria-hidden="true" />}
                 </button>
               </h3>
               <div id={`hfaq-p-${index}`} role="region" aria-labelledby={`hfaq-b-${index}`} className={cn('grid transition-[grid-template-rows] duration-200', isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
-                <div className={cn('overflow-hidden', isOpen ? 'visible' : 'invisible')}><p className="pb-4 text-[15px] leading-relaxed text-fg-muted">{item.a}</p></div>
+                <div className={cn('overflow-hidden', isOpen ? 'visible' : 'invisible')}><p className="pb-4 text-[15px] leading-relaxed text-fg">{item.a}</p></div>
               </div>
             </div>
           );

@@ -26,7 +26,7 @@ export function Faq() {
             The things brands ask us most. Can’t find yours?{' '}
             <Link
               to={pathForSection('join')}
-              className="text-fg underline decoration-gold decoration-2 underline-offset-4 hover:text-accent"
+              className="text-fg underline decoration-brand decoration-2 underline-offset-4 hover:text-accent"
             >
               Write to us from the form below.
             </Link>
@@ -73,7 +73,7 @@ export function Faq() {
                   className={cn('grid transition-[grid-template-rows] duration-200 ease-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}
                 >
                   <div className={cn('overflow-hidden', open ? 'visible' : 'invisible')}>
-                    <p className="pb-6 pr-8 text-[15px] leading-relaxed text-fg-muted">{item.answer}</p>
+                    <p className="pb-6 pr-8 text-[15px] leading-relaxed text-fg">{item.answer}</p>
                   </div>
                 </div>
               </div>

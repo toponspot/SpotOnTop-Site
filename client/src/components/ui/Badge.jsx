@@ -2,13 +2,14 @@ import { cn } from '../../utils/cn';
 
 /*
   Status tags: square, outlined, small caps. Green = open / done, blue = booked / USA,
-  yellow = selected / pending, red = live. No purple and no bright filled green.
+  red = pending / coming soon / live, yellow fill = DEMO and small badges only (always navy text).
 */
 const TONES = {
   open: 'border border-mint/55 text-mint-ink',
   iris: 'border border-iris/60 text-iris-ink',
-  gold: 'bg-gold text-navy border border-gold',
-  pending: 'border border-gold/70 text-accent',
+  gold: 'bg-sun text-night border border-sun',
+  pending: 'border border-brand/70 text-accent',
+  soon: 'rounded-full border border-accent text-accent',
   done: 'border border-mint/55 text-mint-ink',
   live: 'border border-coral text-coral-ink',
   neutral: 'border border-line-strong text-fg-muted',
@@ -25,9 +26,10 @@ const BADGE_SIZES = {
 const DOTS = {
   open: 'bg-mint',
   iris: 'bg-iris',
-  gold: 'bg-navy',
-  pending: 'bg-gold',
+  gold: 'bg-night',
+  pending: 'bg-brand',
   done: 'bg-mint',
+  soon: 'bg-brand',
   live: 'bg-coral',
   neutral: 'bg-fg-subtle',
 };
@@ -36,7 +38,8 @@ export function Badge({ tone = 'neutral', dot = false, pulse = false, size = 'md
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md font-bold uppercase tracking-[0.08em]',
+        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-bold uppercase tracking-[0.08em]',
+        tone !== 'soon' && 'rounded-md',
         BADGE_SIZES[size],
         TONES[tone],
         className,

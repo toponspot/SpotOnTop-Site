@@ -60,13 +60,13 @@ export function Pricing({ heading } = {}) {
             key={product.id}
             className={cn(
               'flex flex-col rounded-lg border p-6 sm:p-8 md:p-5 lg:p-8',
-              product.highlight ? 'border-gold bg-ink-800' : 'border-line bg-ink-800',
+              product.highlight ? 'border-brand bg-ink-800' : 'border-line bg-ink-800',
             )}
           >
             <div className="flex min-h-[28px] items-center justify-between gap-3">
               <span className="text-[13px] font-bold text-accent">{String(index + 1).padStart(2, '0')}</span>
               {product.tag && (
-                <span className="rounded-md bg-gold px-2 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em] text-navy">
+                <span className="rounded-md bg-brand px-2 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em] text-on-brand">
                   {product.tag}
                 </span>
               )}
@@ -91,7 +91,7 @@ export function Pricing({ heading } = {}) {
             )}
             <ul className="mt-6 flex-1 space-y-3 border-y border-line py-6">
               {product.features.map((feature) => (
-                <li key={feature} className="flex items-center gap-3 text-[15px] text-fg-muted">
+                <li key={feature} className="flex items-center gap-3 text-[15px] text-fg">
                   <Check className="h-4 w-4 shrink-0 text-mint-ink" aria-hidden="true" />
                   {feature}
                 </li>

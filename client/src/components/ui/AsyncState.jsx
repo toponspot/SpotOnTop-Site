@@ -25,7 +25,7 @@ export function ErrorState({ error, onRetry, title = 'Couldn’t load this secti
         <button
           type="button"
           onClick={() => onRetry()}
-          className="caps inline-flex h-9 items-center gap-2 rounded-lg border border-line-strong px-4 text-[11px] font-extrabold text-fg transition-colors hover:border-gold"
+          className="caps inline-flex h-9 items-center gap-2 rounded-lg border border-line-strong px-4 text-[11px] font-extrabold text-fg transition-colors hover:border-brand"
         >
           <RotateCw className="h-3.5 w-3.5" aria-hidden="true" /> Try again
         </button>

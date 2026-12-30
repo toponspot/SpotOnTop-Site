@@ -25,7 +25,7 @@ export function StatueOfLiberty({ className }) {
       <path d="M18.8 16.5L22 7.2" />
       <path d="M13.2 17.4l-2.6 1.6" />
       <path d="M20.6 7.2h2.8" />
-      <circle cx="22.2" cy="4.2" r="1.3" fill="#FFC72C" stroke="none" />
+      <circle cx="22.2" cy="4.2" r="1.3" className="fill-brand" stroke="none" />
     </svg>
   );
 }
@@ -39,7 +39,7 @@ export function GatewayOfIndia({ className }) {
       <path d="M12.2 14a3.8 3.8 0 0 1 7.6 0" />
       <path d="M6 14v-3.2h3V14M23 14v-3.2h3V14" />
       <path d="M6.6 10.8a.9.9 0 0 1 1.8 0M23.6 10.8a.9.9 0 0 1 1.8 0" />
-      <circle cx="16" cy="7.4" r="1.3" fill="#FFC72C" stroke="none" />
+      <circle cx="16" cy="7.4" r="1.3" className="fill-brand" stroke="none" />
     </svg>
   );
 }

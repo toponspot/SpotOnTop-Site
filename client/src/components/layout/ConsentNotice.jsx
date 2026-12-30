@@ -35,14 +35,14 @@ export function ConsentNotice() {
 
   if (!open) return null;
   return (
-    <div role="region" aria-label="Cookie notice" className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-[70] mx-auto max-w-xl rounded-lg border border-line bg-ink-900/95 p-4 text-fg shadow-card backdrop-blur md:bottom-4">
-      <p className="text-sm leading-relaxed text-fg-muted">
+    <div role="region" aria-label="Cookie notice" className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-[70] mx-auto max-w-xl rounded-lg border border-line bg-ink-850/95 p-4 text-fg shadow-card backdrop-blur md:bottom-4">
+      <p className="text-sm leading-relaxed text-fg">
         We use cookies to count visits, banner views and clicks, and to measure our ads (Google Analytics, Meta Pixel).
         Nothing is collected until you agree. See the <Link to="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</Link>.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" onClick={() => answer('all')} className="h-10 rounded-lg bg-gold-gradient px-4 text-[11px] font-extrabold uppercase tracking-caps text-navy">Accept</button>
-        <button type="button" onClick={() => answer('essential')} className="h-10 rounded-lg border border-line-strong px-4 text-[11px] font-extrabold uppercase tracking-caps text-fg">Essential only</button>
+        <button type="button" onClick={() => answer('all')} className="h-10 rounded-lg bg-brand px-4 text-[11px] font-extrabold uppercase tracking-caps text-on-brand hover:bg-brand-press">Accept</button>
+        <button type="button" onClick={() => answer('essential')} className="h-10 rounded-lg border-[1.5px] border-fg px-4 hover:bg-ink-750 text-[11px] font-extrabold uppercase tracking-caps text-fg">Essential only</button>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import { fillInfo, fillText } from '../../content/fill';
 import { cn } from '../../utils/cn';
 
 /**
- * A yellow dashed box: "content or file supplied later" (spec section 5, rule 2). Shows what is needed and who supplies it.
+ * A grey dashed box with a red label: "content or file supplied later" (spec section 5, rule 2). Shows what is needed and who supplies it.
  * Never invents content.
  */
 export function Placeholder({ id, label, note, className, children, compact = false }) {
@@ -12,7 +12,7 @@ export function Placeholder({ id, label, note, className, children, compact = fa
   return (
     <div
       className={cn(
-        'sot-slot flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gold/80 text-center',
+        'sot-slot flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-line text-center',
         compact ? 'px-3 py-3' : 'px-5 py-6',
         className,
       )}

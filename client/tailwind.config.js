@@ -53,14 +53,17 @@ export default {
         'mint-ink': themed('mint-ink'),
         'iris-ink': themed('iris-ink'),
         'coral-ink': themed('coral-ink'),
-        // Brand constants from the Final Design Handover v2.1
-        gold: { DEFAULT: '#FFC72C', hover: '#FFD24D', deep: '#F2B100' },
-        // Token names kept so existing classes keep working; the values follow the new palette.
-        iris: { DEFAULT: '#8FA3D6', soft: '#A9B8E2' }, // USA blue (no purple in the new design)
-        mint: { DEFAULT: '#7FD3A8', deep: '#2C6B52' }, // success green: text, outline, dots only
-        coral: { DEFAULT: '#E5534B' }, // error / LIVE red
-        // Text colour used on yellow surfaces (was "navy" in the old design).
-        navy: { DEFAULT: '#262624' },
+        // Rebrand Dec 2026: red leads, yellow is only a small accent. Values live in src/styles/index.css.
+        brand: { DEFAULT: themed('brand'), press: themed('brand-press') },
+        'on-brand': themed('on-brand'), // text on red
+        sun: themed('sun'), //            yellow: dots, DEMO tag, small badges only
+        night: themed('night'), //        text on yellow
+        direct: themed('direct'),
+        field: themed('field'),
+        // Token names kept so existing classes keep working.
+        iris: { DEFAULT: themed('iris-ink') }, // USA / Google: navy in light, white in dark
+        mint: { DEFAULT: themed('mint-ink') }, // success green: text, outline, dots only
+        coral: { DEFAULT: themed('coral-ink') }, // error / LIVE red
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
@@ -71,14 +74,11 @@ export default {
       maxWidth: {
         page: '1600px',
       },
-      backgroundImage: {
-        'gold-gradient': 'linear-gradient(180deg, #FFD24D 0%, #F2B100 100%)',
-        'gold-bar': 'linear-gradient(90deg, #F2B100 0%, #FFD24D 100%)',
-      },
       boxShadow: {
-        // No heavy shadows: only a hairline lift and a faint yellow glow for the selected state.
-        card: '0 1px 0 0 rgb(0 0 0 / 0.25)',
-        glow: '0 0 0 3px rgb(255 199 44 / 0.14)',
+        // Soft lift on white cards (none in the dark theme) and a faint red glow for the selected state.
+        card: 'var(--card-shadow)',
+        bar: 'var(--bar-shadow)',
+        glow: '0 0 0 3px rgb(var(--brand) / 0.14)',
       },
       letterSpacing: {
         caps: '0.14em',

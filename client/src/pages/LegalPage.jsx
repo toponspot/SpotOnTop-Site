@@ -30,10 +30,10 @@ const anchor = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 export function LegalPage({ doc }) {
   const page = LEGAL[doc];
   useEffect(() => {
-    document.title = `${page.title} · Spot On Top`;
+    document.title = `${page.title} | Spot On Top`;
     window.scrollTo(0, 0);
     return () => {
-      document.title = 'Spot On Top — Be seen on top';
+      document.title = 'Spot On Top | Be seen on top';
     };
   }, [page.title]);
 
@@ -55,7 +55,7 @@ export function LegalPage({ doc }) {
             ))}
           </nav>
           {page.demoNotice && (
-            <p className="mt-6 rounded-lg border border-gold/70 px-4 py-3 text-sm leading-relaxed text-fg-muted">
+            <p className="mt-6 rounded-lg border border-brand/70 px-4 py-3 text-sm leading-relaxed text-fg">
               <b className="font-bold text-fg">Demo data notice:</b> numbers on this Site marked “Sample data · demo” are not real
               results. The brands shown are illustrative examples.
             </p>
@@ -65,11 +65,11 @@ export function LegalPage({ doc }) {
               if (block.h) return <h2 key={index} id={anchor(block.h)} className="mb-3 mt-9 scroll-mt-28 text-xl font-extrabold tracking-[-0.01em] text-fg">{block.h}</h2>;
               if (block.ul)
                 return (
-                  <ul key={index} className="my-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-fg-muted marker:text-accent">
+                  <ul key={index} className="my-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-fg marker:text-accent">
                     {block.ul.map((item, i) => <li key={i}><Inline text={item} /></li>)}
                   </ul>
                 );
-              return <p key={index} className="my-3 text-[15px] leading-relaxed text-fg-muted"><Inline text={block.p} /></p>;
+              return <p key={index} className="my-3 text-[15px] leading-relaxed text-fg"><Inline text={block.p} /></p>;
             })}
           </div>
         </div>

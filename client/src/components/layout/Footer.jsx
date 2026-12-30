@@ -4,6 +4,7 @@ import { FOOTER_LINKS, LEGAL_LINKS } from '../../config/navigation';
 import { useGoToSection } from '../../hooks/useGoToSection';
 import { useApiQuery } from '../../hooks/useApiQuery';
 import { Container } from '../ui/Container';
+import { Logo } from '../ui/Logo';
 import { SOCIAL_ICONS as ICONS } from '../ui/SocialIcons';
 import '../../styles/footer.css';
 
@@ -14,7 +15,7 @@ const MAIL = (
     <path d="M3.5 7l8.5 6 8.5-6" />
   </svg>
 );
-const LABELS = { linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram' };
+const LABELS = { linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' };
 
 /** A social row. Until the real profile URL is set in config/site.js it is shown the same way but is not a link (never a dead "#"). */
 function Social({ network, url, who }) {
@@ -46,21 +47,17 @@ export function Footer() {
         <div className="sot-f-grid">
           <div className="sot-f-brand">
             <Link className="sot-f-logo" to="/" aria-label="Spot On Top home">
-              <img className="dk" src="/assets/logo-dark.png" alt="Spot On Top" height="34" />
-              <img className="lt" src="/assets/logo-light.png" alt="" height="34" />
+              <Logo tagline className="h-[52px]" />
             </Link>
-            <p>A business ecosystem platform where brands, creators, local shops and shoppers meet, across India and the USA.</p>
-            <p className="sot-f-co">
-              A product of <b>{SITE.company}</b>
-              {(SITE.registration.gst || SITE.registration.cin) && (
-                <>
-                  <br />
-                  {SITE.registration.gst && <>GST {SITE.registration.gst}</>}
-                  {SITE.registration.gst && SITE.registration.cin && ' · '}
-                  {SITE.registration.cin && <>CIN {SITE.registration.cin}</>}
-                </>
-              )}
-            </p>
+            <p>Spot On Top is a business media platform where brands, local shopkeepers and creators get seen in one place, across India and the USA.</p>
+            {/* The "A product of ..." line was removed in the rebrand (Dec 2026) until the owner confirms the wording. */}
+            {(SITE.registration.gst || SITE.registration.cin) && (
+              <p className="sot-f-co">
+                {SITE.registration.gst && <>GST {SITE.registration.gst}</>}
+                {SITE.registration.gst && SITE.registration.cin && ' · '}
+                {SITE.registration.cin && <>CIN {SITE.registration.cin}</>}
+              </p>
+            )}
           </div>
 
           <nav className="sot-f-col" aria-label="Explore">
@@ -85,7 +82,7 @@ export function Footer() {
 
           <div className="sot-f-col">
             <h4>Follow Spot On Top</h4>
-            {['linkedin', 'facebook', 'instagram'].map((network) => (
+            {['linkedin', 'facebook', 'instagram', 'youtube'].map((network) => (
               <Social key={network} network={network} url={social.company[network]} who="Spot On Top" />
             ))}
           </div>
@@ -97,7 +94,7 @@ export function Footer() {
         </div>
 
         <div className="sot-f-bar">
-          <span>© {SITE.year} Spot On Top · Be seen on top.</span>
+          <span>© {SITE.year} Spot On Top · Be seen on top</span>
           <span className="sot-f-legal">
             {LEGAL_LINKS.map((link) => (
               <Link key={link.to} to={link.to}>

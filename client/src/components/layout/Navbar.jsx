@@ -148,8 +148,8 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color] duration-300',
-        solid ? 'border-line bg-ink-950/80 backdrop-blur-xl' : 'border-transparent bg-ink-950/0',
+        'fixed inset-x-0 top-0 z-50 border-b border-line pt-[env(safe-area-inset-top,0px)] transition-[background-color] duration-300',
+        solid ? 'bg-ink-950/90 backdrop-blur-xl' : 'bg-ink-950',
       )}
     >
       <Container>
@@ -161,7 +161,7 @@ export function Navbar() {
           )}
         >
           <Link to="/" onClick={closeMenu} className="px-0.5 py-1" aria-label="Spot On Top, back to top">
-            <Logo compact={scrolled} />
+            <Logo className="h-7 xl:h-[42px]" />
           </Link>
 
           <ul className="hidden items-center gap-1 xl:flex 2xl:gap-3">
@@ -181,7 +181,7 @@ export function Navbar() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'absolute inset-x-3 -bottom-0.5 h-0.5 origin-left bg-gold transition-transform duration-300',
+                        'absolute inset-x-3 -bottom-0.5 h-0.5 origin-left bg-brand transition-transform duration-300',
                         active ? 'scale-x-100' : 'scale-x-0',
                       )}
                     />
@@ -228,7 +228,7 @@ export function Navbar() {
                     )}
                   >
                     {link.label}
-                    {isActive(link.to) && <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />}
+                    {isActive(link.to) && <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />}
                   </Link>
                 </li>
               ))}
@@ -243,9 +243,9 @@ export function Navbar() {
         )}
       </Container>
 
-      {/* 2 px yellow reading-progress line along the bottom edge. */}
+      {/* 2 px red reading-progress line along the bottom edge. */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-transparent">
-        <span ref={progressRef} className="block h-full origin-left scale-x-0 bg-gold" />
+        <span ref={progressRef} className="block h-full origin-left scale-x-0 bg-brand" />
       </span>
     </header>
   );

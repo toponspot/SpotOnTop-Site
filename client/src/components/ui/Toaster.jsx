@@ -20,7 +20,7 @@ export function Toaster({ toasts, onDismiss }) {
           >
             <Icon
               aria-hidden="true"
-              className={cn('mt-0.5 h-4 w-4 shrink-0', toast.tone === 'success' ? 'text-mint' : 'text-gold')}
+              className={cn('mt-0.5 h-4 w-4 shrink-0', toast.tone === 'success' ? 'text-mint' : 'text-accent')}
             />
             <p className="flex-1 leading-snug">{toast.message}</p>
             <button

@@ -9,7 +9,7 @@ import { fillText } from '../content/fill';
 import { ONLINE_PAYMENTS_ON } from '../config/features';
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
-const List = ({ lines, className = '' }) => <ul className={`max-w-3xl list-disc space-y-2 pl-5 text-fg-muted marker:text-accent ${className}`}>{lines.map((l) => <li key={l}>{l}</li>)}</ul>;
+const List = ({ lines, className = '' }) => <ul className={`max-w-3xl list-disc space-y-2 pl-5 text-fg marker:text-accent ${className}`}>{lines.map((l) => <li key={l}>{l}</li>)}</ul>;
 
 /**
  * /commercial-terms: built exactly from the spec wireframe (page 23, blocks 1–10). The ONLY page with prices and payment.
@@ -29,7 +29,7 @@ export function CommercialTermsPage() {
           {['F049', 'F050', 'F051'].map((id, i) => (
             <Card key={id}>
               <p className="text-xl font-extrabold text-fg">Benefit {i + 1}</p>
-              {fillText(id) ? <p className="mt-3 text-sm leading-relaxed text-fg-muted">{fillText(id)}</p> : <TextLines count={2} className="mt-4" label={`Benefit ${i + 1}: to be supplied (${id})`} />}
+              {fillText(id) ? <p className="mt-3 text-sm leading-relaxed text-fg">{fillText(id)}</p> : <TextLines count={2} className="mt-4" label={`Benefit ${i + 1}: to be supplied (${id})`} />}
             </Card>
           ))}
         </div>
@@ -63,12 +63,12 @@ export function CommercialTermsPage() {
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <p className="text-xl font-extrabold text-fg">Lane A · UPI</p>
-              <p className="mt-3 text-sm leading-relaxed text-fg-muted">For amounts below {inr(PAYMENT_THRESHOLD_INR)} (incl. GST). Pay to the company UPI ID and put your booking reference (SOT-P-…) in the UPI note. Our team then marks it paid.</p>
+              <p className="mt-3 text-sm leading-relaxed text-fg">For amounts below {inr(PAYMENT_THRESHOLD_INR)} (incl. GST). Pay to the company UPI ID and put your booking reference (SOT-P-…) in the UPI note. Our team then marks it paid.</p>
               <p className="mt-4 text-xs text-fg-subtle">{fillText('F056') || <>UPI ID / QR <span className="text-accent">[FILL]</span></>}</p>
             </Card>
             <Card>
               <p className="text-xl font-extrabold text-fg">Lane B · Razorpay link</p>
-              <p className="mt-3 text-sm leading-relaxed text-fg-muted">For {inr(PAYMENT_THRESHOLD_INR)} or more. A person from our team talks to you first and then sends a secure Razorpay payment link (cards, net banking, UPI).</p>
+              <p className="mt-3 text-sm leading-relaxed text-fg">For {inr(PAYMENT_THRESHOLD_INR)} or more. A person from our team talks to you first and then sends a secure Razorpay payment link (cards, net banking, UPI).</p>
               <p className="mt-4 text-xs text-fg-subtle">Sent by our team after approval</p>
             </Card>
           </div>
@@ -77,7 +77,7 @@ export function CommercialTermsPage() {
         <Block id="how-to-pay" kicker="How to pay" tone="a">
           <Card>
             <p className="text-xl font-extrabold text-fg">Our team sends the payment details</p>
-            <p className="mt-3 text-sm leading-relaxed text-fg-muted">Send your enquiry with Book a spot. After your banner is approved, a person from our team contacts you with the amount, how to pay and a GST invoice. Nothing is charged on this website.</p>
+            <p className="mt-3 text-sm leading-relaxed text-fg">Send your enquiry with Book a spot. After your banner is approved, a person from our team contacts you with the amount, how to pay and a GST invoice. Nothing is charged on this website.</p>
           </Card>
         </Block>
       )}
